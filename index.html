@@ -7,10 +7,10 @@
   <meta name="theme-color" content="#1e3a6e">
 
   <title>Abdullah Al Sakib</title>
-  <meta name="description" content="Portfolio of Abdullah Al Sakib, a web developer from Dhaka. HTML, CSS, JavaScript, Bootstrap and Tailwind, and the offline password manager KeyVEX.">
+  <meta name="description" content="Portfolio of Abdullah Al Sakib, an aspiring full-stack developer from Dhaka, Bangladesh.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Abdullah Al Sakib — Full Stack Web Developer">
-  <meta property="og:description" content="Clean, responsive websites and web apps. See my projects and get in touch.">
+  <meta property="og:title" content="Abdullah Al Sakib — Aspiring Full-Stack Developer">
+  <meta property="og:description" content="I build web experiences with a focus on clean design, practical functionality, and thoughtful engineering.">
 
   <!-- Tiny inline favicon so the browser doesn't look for a favicon.ico -->
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231e3a6e%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-family=%27Georgia,serif%27 font-size=%2738%27 font-weight=%27600%27 text-anchor=%27middle%27 fill=%27%23ffffff%27%3EA%3C/text%3E%3Ccircle cx=%2750%27 cy=%2748%27 r=%275%27 fill=%27%23e9b85c%27/%3E%3C/svg%3E">
@@ -70,8 +70,13 @@
       <div class="hero-text">
         <p class="hero-eyebrow">Hello, I&rsquo;m</p>
         <h1><span class="h1-light">Abdullah</span><br><span class="h1-strong">Al Sakib</span></h1>
-        <p class="typing"><span class="typing-static">I am a&nbsp;</span><span id="typed" class="typed"></span><span class="caret" aria-hidden="true"></span></p>
-        <p class="hero-intro">I build <strong>clean, responsive websites</strong> and web apps, and I&rsquo;m working my way up to <strong>full-stack development</strong> one project at a time.</p>
+        <p class="hero-title">Aspiring Full-Stack Developer</p>
+        <p class="hero-intro">I build web experiences with a focus on <strong>clean design</strong>, <strong>practical functionality</strong>, and <strong>thoughtful engineering</strong>.</p>
+        <ul class="hero-keywords">
+          <li>Web Development</li>
+          <li>Problem Solving</li>
+          <li>Product Building</li>
+        </ul>
         <div class="hero-cta">
           <a class="btn btn-fill" href="#projects">View projects</a>
           <a class="btn btn-line" href="#contact">Contact me</a>
@@ -88,17 +93,17 @@
   <section id="about" class="section section-about">
     <div class="wrap">
       <div class="about-grid">
-        <p class="kicker about-kicker" data-reveal>About</p>
+        <p class="kicker about-kicker" data-reveal>About Me</p>
         <div class="about-main" data-reveal>
-          <h2>A developer who learns by building</h2>
-          <p>I&rsquo;m Abdullah Al Sakib, 17, from Dhaka. I don&rsquo;t just study code &mdash; I build with it. Every topic I learn becomes something real: a website, a tool, a product.</p>
-          <p>My first real product is <strong>KeyVEX</strong>, an offline password manager. I started with vanilla JavaScript, then moved to React and Node.js &mdash; and I only go deeper when I get stuck.</p>
+          <h2>A little about who I am</h2>
+          <p>I&rsquo;m Abdullah Al Sakib, a web developer based in Dhaka, Bangladesh. I focus on building responsive, user-friendly web applications with clean interfaces and practical functionality.</p>
+          <p>I enjoy turning ideas into working products, exploring how technologies work under the hood, and solving problems through development.</p>
+          <p>Currently, I&rsquo;m expanding my knowledge across frontend and backend development, with a strong interest in building reliable, complete web applications.</p>
         </div>
         <div class="work-slot" data-reveal style="--i:1">
           <img src="assets/images/about-working.gif" alt="Animated illustration of a developer typing on a laptop">
         </div>
         <ul class="facts" data-reveal style="--i:1">
-          <li><span>Age</span>17</li>
           <li><span>From</span>Dhaka, Bangladesh</li>
           <li><span>GitHub</span><a href="https://github.com/abdullahsakiib" target="_blank" rel="noopener noreferrer">abdullahsakiib</a></li>
         </ul>
@@ -106,14 +111,16 @@
     </div>
   </section>
 
-  <!-- Skills -->
+  <!-- Technical Skills -->
   <section id="skills" class="section section-alt">
     <div class="wrap">
       <div data-reveal>
-        <p class="kicker">Skills</p>
-        <h2>My toolbox</h2>
+        <p class="kicker">Technical Skills</p>
+        <h2>Technologies I Work With</h2>
         <p class="section-sub">The tools I use every day. The list keeps growing.</p>
       </div>
+
+      <p class="skill-group" data-reveal>Frontend</p>
       <div class="skill-grid">
         <article class="skill-card card-glow" data-reveal style="--i:0">
           <img src="assets/icons/html5.svg" alt="HTML5 logo" width="48" height="48" loading="lazy">
@@ -133,20 +140,53 @@
           <h3>JavaScript</h3>
           <p>Interactive pages, DOM work, ES6+ and fetching data from APIs.</p>
         </article>
-        <article class="skill-card card-glow" data-reveal style="--i:3">
+      </div>
+
+      <p class="skill-group" data-reveal>Frameworks &amp; UI</p>
+      <div class="skill-grid">
+        <article class="skill-card card-glow" data-reveal style="--i:0">
+          <img src="assets/icons/react.svg" alt="React logo" width="48" height="48" loading="lazy">
+          <p class="skill-tag">Library</p>
+          <h3>React</h3>
+          <p>Component-based interfaces for interactive web apps.</p>
+        </article>
+        <article class="skill-card card-glow" data-reveal style="--i:1">
           <img src="assets/icons/bootstrap.svg" alt="Bootstrap logo" width="48" height="48" loading="lazy">
           <p class="skill-tag">Framework</p>
           <h3>Bootstrap</h3>
           <p>Fast, consistent layouts when a project needs to move quickly.</p>
         </article>
-        <article class="skill-card card-glow" data-reveal style="--i:4">
+        <article class="skill-card card-glow" data-reveal style="--i:2">
           <img src="assets/icons/tailwindcss.svg" alt="Tailwind CSS logo" width="48" height="48" loading="lazy">
           <p class="skill-tag">Utility-first</p>
-          <h3>Tailwind</h3>
+          <h3>Tailwind CSS</h3>
           <p>Utility-first styling for precise, maintainable designs.</p>
         </article>
       </div>
-      <p class="learning" data-reveal><span>Learning next</span>PHP and Laravel</p>
+
+      <p class="skill-group" data-reveal>Backend &amp; Development Tools</p>
+      <div class="skill-grid">
+        <article class="skill-card card-glow" data-reveal style="--i:0">
+          <img src="assets/icons/nodejs.svg" alt="Node.js logo" width="48" height="48" loading="lazy">
+          <p class="skill-tag">Runtime</p>
+          <h3>Node.js</h3>
+          <p>JavaScript on the server for backends and tooling.</p>
+        </article>
+        <article class="skill-card card-glow" data-reveal style="--i:1">
+          <img src="assets/icons/git.svg" alt="Git logo" width="48" height="48" loading="lazy">
+          <p class="skill-tag">Version control</p>
+          <h3>Git</h3>
+          <p>Tracking changes and managing code history.</p>
+        </article>
+        <article class="skill-card card-glow" data-reveal style="--i:2">
+          <img src="assets/icons/github-dark.svg" alt="GitHub logo" width="48" height="48" loading="lazy">
+          <p class="skill-tag">Platform</p>
+          <h3>GitHub</h3>
+          <p>Hosting repositories and deploying projects.</p>
+        </article>
+      </div>
+
+      <p class="exploring" data-reveal><span>Currently exploring</span>PHP and Laravel</p>
     </div>
   </section>
 
@@ -243,7 +283,6 @@
 
 <!-- Scripts: small and separate, each one handles a single job -->
 <script src="js/utils.js"></script>
-<script src="js/typing.js"></script>
 <script src="js/reveal.js"></script>
 <script src="js/header.js"></script>
 <script src="js/interactions.js"></script>

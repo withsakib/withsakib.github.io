@@ -1,10 +1,22 @@
 /* ------------------------------------------------------------------
-   Skills: one card per tool, plus a "learning next" line
+   Technical Skills: grouped cards, plus a "currently exploring" line
 ------------------------------------------------------------------- */
+
+/* Category label: Frontend / Frameworks & UI / Backend & Development Tools */
+.skill-group {
+  margin: 2.5rem 0 0;
+  font-family: var(--mono);
+  font-size: .8rem;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-600);
+}
+.skill-group + .skill-grid { margin-top: 1.25rem; }
 
 .skill-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.25rem;
   margin-top: 2.5rem;
 }
@@ -42,8 +54,8 @@
   color: var(--muted);
 }
 
-/* "Learning next: PHP and Laravel" */
-.learning {
+/* "Currently exploring: PHP and Laravel" */
+.exploring {
   display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem;
   margin: 2rem 0 0;
   padding-top: 1.25rem;
@@ -51,7 +63,7 @@
   color: var(--ink-600);
   font-weight: 500;
 }
-.learning span {
+.exploring span {
   font-family: var(--mono);
   font-size: .72rem;
   font-weight: 400;
@@ -60,20 +72,10 @@
   color: var(--ink-500);
 }
 
-/* Tablet: 3 cards on the first row, 2 wider ones below */
-@media (max-width: 1000px) {
-  .skill-grid { grid-template-columns: repeat(6, 1fr); }
-  .skill-card { grid-column: span 2; }
-  .skill-card:nth-child(4),
-  .skill-card:nth-child(5) { grid-column: span 3; }
-}
-
-/* Phone: two columns, last card full width */
+/* Phone: two columns, third card full width */
 @media (max-width: 760px) {
   .skill-grid { grid-template-columns: 1fr 1fr; }
-  .skill-card,
-  .skill-card:nth-child(4) { grid-column: auto; }
-  .skill-card:nth-child(5) { grid-column: span 2; }
+  .skill-card:nth-child(3) { grid-column: span 2; }
   .skill-card { padding: 1.15rem; }
   .skill-card h3 { font-size: 1.05rem; }
 }
