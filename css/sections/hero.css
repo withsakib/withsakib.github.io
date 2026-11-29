@@ -52,14 +52,26 @@
 .h1-light { font-weight: 300; }
 .h1-strong { font-weight: 600; }
 
-/* Professional title under the name */
-.hero-title {
+/* "What I Do: ..." line (words are typed by js/typing.js) */
+.typing {
+  min-height: 1.6em;
   margin: 1.5rem 0 0;
   font-family: var(--body);
   font-size: clamp(1.6rem, 2.5vw, 2rem);
   font-weight: 500;
   color: var(--ink-600);
 }
+.typing-static { color: var(--ink); }
+
+.caret {
+  display: inline-block;
+  width: 2px; height: 1.2em;
+  margin-left: 2px;
+  background: var(--ink-400);
+  vertical-align: text-bottom;
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
 
 .hero-intro {
   max-width: 34rem;

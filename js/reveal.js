@@ -1,5 +1,6 @@
-// Scroll reveal: elements marked with data-reveal fade in as they come into view.
-// The styling lives in css/motion.css; this file only adds the classes.
+// Scroll reveal: elements marked with data-reveal fade in once, the first
+// time they scroll into view. The styling lives in css/motion.css; this file
+// only adds the classes.
 
 (function () {
   const items = document.querySelectorAll("[data-reveal]");
@@ -15,7 +16,8 @@
     markDone(el);
   }
 
-  // Old browsers or reduced motion: just show everything straight away
+  // Reduced motion, or a browser without IntersectionObserver:
+  // skip the animation and show everything straight away
   if (reduceMotion || !("IntersectionObserver" in window)) {
     items.forEach(show);
     return;
@@ -25,19 +27,9 @@
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
       show(entry.target);
-      observer.unobserve(entry.target);
+      observer.unobserve(entry.target);   // one time only, never re-hides
     });
-  }, { threshold: 0.1, rootMargin: "0px 0px 15% 0px" });
+  }, { threshold: 0.1, rootMargin: "0px 0px -5% 0px" });
 
   items.forEach((el) => observer.observe(el));
-
-  // Safety net: if the observer hasn't reached something shortly after load,
-  // show it anyway so no content stays hidden.
-  setTimeout(() => {
-    items.forEach((el) => {
-      if (el.classList.contains("visible")) return;
-      show(el);
-      observer.unobserve(el);
-    });
-  }, 900);
 })();

@@ -48,3 +48,21 @@ Only the section titles use the heavy Anton font. Everything else steps down:
 
 `index.html` loads `utils.js` first because the other scripts use `reduceMotion` from it.
 The scripts are normal (not modules) so the site also works when opened straight from the file system.
+
+## Adding a KeyVEX screenshot
+
+There is no project screenshot in the files yet, so the KeyVEX card shows its info and links only.
+To add one: save the image as `assets/images/keyvex-preview.png`, then put this inside the
+`<article class="project-featured ...">` in `index.html`, above `project-info`:
+
+```html
+<img class="project-preview" src="assets/images/keyvex-preview.png" alt="KeyVEX app screenshot" loading="lazy">
+```
+
+and make the card three rows or a wider layout in `css/sections/projects.css` as you prefer.
+
+## Contact form
+
+The site is static (GitHub Pages), so there is no server to receive form data. "Send message"
+opens the visitor's email app with the message filled in. To receive messages directly in your inbox
+without a mail app, connect a form service such as Formspree and point the form's `action` at it.

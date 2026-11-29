@@ -22,7 +22,7 @@
 }
 
 /* Cards lift a little on hover (only after they've been revealed) */
-.skill-card.done:hover,
+.skill-group.done:hover,
 .project-featured.done:hover {
   transform: translateY(-4px);
   border-color: var(--line-dash);
@@ -44,6 +44,7 @@
 .hero-text > *:nth-child(3) { animation-delay: .16s; }
 .hero-text > *:nth-child(4) { animation-delay: .24s; }
 .hero-text > *:nth-child(5) { animation-delay: .32s; }
+.hero-text > *:nth-child(6) { animation-delay: .4s; }
 .hero-photo { animation: photoIn .9s var(--ease) .2s both; }
 
 /* People who ask their device for less motion get none */
@@ -53,11 +54,11 @@
   .caret { animation: none; }
   .hero-text > *, .hero-photo { animation: none; }
   .card-glow::before { display: none; }
-  .skill-card.done:hover,
+  .skill-group.done:hover,
   .project-featured.done:hover,
   .copy-btn:hover,
   .social-icons a:hover,
   .social-icons a:hover img,
+  .btn:hover, .btn:active,
   .btn-send:hover svg { transform: none; }
-  .status-dot::after { animation: none; }
 }

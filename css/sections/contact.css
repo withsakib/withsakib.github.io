@@ -32,7 +32,7 @@
   color: var(--gold);
 }
 
-/* "Inbox open" pill with a softly pulsing dot */
+/* Location pill (static, nothing moves) */
 .status {
   display: inline-flex; align-items: center; gap: .65rem;
   align-self: flex-start;
@@ -45,21 +45,9 @@
   color: var(--ink-300);
 }
 .status-dot {
-  position: relative;
-  width: 8px; height: 8px;
+  width: 7px; height: 7px;
   border-radius: 50%;
-  background: #7ddba5;
-}
-.status-dot::after {            /* the ring that grows and fades */
-  content: "";
-  position: absolute; inset: 0;
-  border-radius: 50%;
-  background: #7ddba5;
-  animation: pulse 2s ease-out infinite;
-}
-@keyframes pulse {
-  from { transform: scale(1); opacity: .6; }
-  to   { transform: scale(3.2); opacity: 0; }
+  background: var(--gold);
 }
 
 /* Email address with a small copy icon beside it */
@@ -188,6 +176,7 @@
 
 .form-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; margin-top: .4rem; }
 .form-note { margin: 0; font-size: .9rem; color: var(--gold); }
+.form-help { margin: 0; font-size: .85rem; line-height: 1.55; color: var(--ink-300); }
 
 /* Send button: the arrow slides forward on hover */
 .btn-send { display: inline-flex; align-items: center; gap: .6rem; }

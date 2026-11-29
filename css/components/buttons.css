@@ -16,7 +16,7 @@
               border-color .2s ease, box-shadow .25s ease;
 }
 .btn:hover { transform: translateY(-2px); }
-.btn:active { transform: translateY(0); }
+.btn:active { transform: translateY(0) scale(.97); }   /* quick press feedback on click */
 
 /* Solid navy */
 .btn-fill { background: var(--ink-600); color: #fff; }

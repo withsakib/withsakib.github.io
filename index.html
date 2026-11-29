@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#1e3a6e">
 
   <title>Abdullah Al Sakib</title>
-  <meta name="description" content="Portfolio of Abdullah Al Sakib, an aspiring full-stack developer from Dhaka, Bangladesh.">
+  <meta name="description" content="Portfolio of Abdullah Al Sakib, an aspiring full-stack developer from Dhaka, Bangladesh. Web development, problem solving and product building.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Abdullah Al Sakib — Aspiring Full-Stack Developer">
   <meta property="og:description" content="I build web experiences with a focus on clean design, practical functionality, and thoughtful engineering.">
@@ -70,9 +70,9 @@
       <div class="hero-text">
         <p class="hero-eyebrow">Hello, I&rsquo;m</p>
         <h1><span class="h1-light">Abdullah</span><br><span class="h1-strong">Al Sakib</span></h1>
-        <p class="hero-title">Aspiring Full-Stack Developer</p>
-        <p class="hero-intro">I build web experiences with a focus on <strong>clean design</strong>, <strong>practical functionality</strong>, and <strong>thoughtful engineering</strong>.</p>
-        <ul class="hero-keywords">
+        <p class="typing"><span class="typing-static">What I Do:&nbsp;</span><span id="typed" class="typed"></span><span class="caret" aria-hidden="true"></span></p>
+        <p class="hero-intro">I build web experiences with a focus on clean design, practical functionality, and thoughtful engineering.</p>
+        <ul class="hero-keywords" aria-label="Focus areas">
           <li>Web Development</li>
           <li>Problem Solving</li>
           <li>Product Building</li>
@@ -116,77 +116,40 @@
     <div class="wrap">
       <div data-reveal>
         <p class="kicker">Technical Skills</p>
-        <h2>Technologies I Work With</h2>
-        <p class="section-sub">The tools I use every day. The list keeps growing.</p>
+        <h2>Technologies I work with</h2>
       </div>
-
-      <p class="skill-group" data-reveal>Frontend</p>
-      <div class="skill-grid">
-        <article class="skill-card card-glow" data-reveal style="--i:0">
-          <img src="assets/icons/html5.svg" alt="HTML5 logo" width="48" height="48" loading="lazy">
-          <p class="skill-tag">Markup</p>
-          <h3>HTML</h3>
-          <p>Semantic markup that reads clean and works everywhere.</p>
+      <div class="skill-groups">
+        <article class="skill-group card-glow" data-reveal style="--i:0">
+          <h3>Frontend Foundations</h3>
+          <ul class="skill-list">
+            <li><img src="assets/icons/html5.svg" alt="" width="28" height="28" loading="lazy"><span>HTML</span></li>
+            <li><img src="assets/icons/css3.svg" alt="" width="28" height="28" loading="lazy"><span>CSS</span></li>
+            <li><img src="assets/icons/javascript.svg" alt="" width="28" height="28" loading="lazy"><span>JavaScript</span></li>
+          </ul>
         </article>
-        <article class="skill-card card-glow" data-reveal style="--i:1">
-          <img src="assets/icons/css3.svg" alt="CSS3 logo" width="48" height="48" loading="lazy">
-          <p class="skill-tag">Styling</p>
-          <h3>CSS</h3>
-          <p>Layouts, responsive design and the small details that make a page feel finished.</p>
+        <article class="skill-group card-glow" data-reveal style="--i:1">
+          <h3>UI &amp; Styling</h3>
+          <ul class="skill-list">
+            <li><img src="assets/icons/bootstrap.svg" alt="" width="28" height="28" loading="lazy"><span>Bootstrap</span></li>
+            <li><img src="assets/icons/tailwindcss.svg" alt="" width="28" height="28" loading="lazy"><span>Tailwind CSS</span></li>
+          </ul>
         </article>
-        <article class="skill-card card-glow" data-reveal style="--i:2">
-          <img src="assets/icons/javascript.svg" alt="JavaScript logo" width="48" height="48" loading="lazy">
-          <p class="skill-tag">Logic</p>
-          <h3>JavaScript</h3>
-          <p>Interactive pages, DOM work, ES6+ and fetching data from APIs.</p>
+        <article class="skill-group card-glow" data-reveal style="--i:2">
+          <h3>Development Tools</h3>
+          <ul class="skill-list">
+            <li><img src="assets/icons/git.svg" alt="" width="28" height="28" loading="lazy"><span>Git</span></li>
+            <li><img src="assets/icons/github-dark.svg" alt="" width="28" height="28" loading="lazy"><span>GitHub</span></li>
+          </ul>
         </article>
-      </div>
-
-      <p class="skill-group" data-reveal>Frameworks &amp; UI</p>
-      <div class="skill-grid">
-        <article class="skill-card card-glow" data-reveal style="--i:0">
-          <img src="assets/icons/react.svg" alt="React logo" width="48" height="48" loading="lazy">
-          <p class="skill-tag">Library</p>
-          <h3>React</h3>
-          <p>Component-based interfaces for interactive web apps.</p>
-        </article>
-        <article class="skill-card card-glow" data-reveal style="--i:1">
-          <img src="assets/icons/bootstrap.svg" alt="Bootstrap logo" width="48" height="48" loading="lazy">
-          <p class="skill-tag">Framework</p>
-          <h3>Bootstrap</h3>
-          <p>Fast, consistent layouts when a project needs to move quickly.</p>
-        </article>
-        <article class="skill-card card-glow" data-reveal style="--i:2">
-          <img src="assets/icons/tailwindcss.svg" alt="Tailwind CSS logo" width="48" height="48" loading="lazy">
-          <p class="skill-tag">Utility-first</p>
-          <h3>Tailwind CSS</h3>
-          <p>Utility-first styling for precise, maintainable designs.</p>
+        <article class="skill-group skill-group-learning card-glow" data-reveal style="--i:3">
+          <h3>Currently Learning</h3>
+          <p class="skill-sub">Backend Development</p>
+          <ul class="skill-list">
+            <li><img src="assets/icons/php.svg" alt="" width="28" height="28" loading="lazy"><span>PHP</span></li>
+            <li><img src="assets/icons/laravel.svg" alt="" width="28" height="28" loading="lazy"><span>Laravel</span></li>
+          </ul>
         </article>
       </div>
-
-      <p class="skill-group" data-reveal>Backend &amp; Development Tools</p>
-      <div class="skill-grid">
-        <article class="skill-card card-glow" data-reveal style="--i:0">
-          <img src="assets/icons/nodejs.svg" alt="Node.js logo" width="48" height="48" loading="lazy">
-          <p class="skill-tag">Runtime</p>
-          <h3>Node.js</h3>
-          <p>JavaScript on the server for backends and tooling.</p>
-        </article>
-        <article class="skill-card card-glow" data-reveal style="--i:1">
-          <img src="assets/icons/git.svg" alt="Git logo" width="48" height="48" loading="lazy">
-          <p class="skill-tag">Version control</p>
-          <h3>Git</h3>
-          <p>Tracking changes and managing code history.</p>
-        </article>
-        <article class="skill-card card-glow" data-reveal style="--i:2">
-          <img src="assets/icons/github-dark.svg" alt="GitHub logo" width="48" height="48" loading="lazy">
-          <p class="skill-tag">Platform</p>
-          <h3>GitHub</h3>
-          <p>Hosting repositories and deploying projects.</p>
-        </article>
-      </div>
-
-      <p class="exploring" data-reveal><span>Currently exploring</span>PHP and Laravel</p>
     </div>
   </section>
 
@@ -195,18 +158,35 @@
     <div class="wrap">
       <div data-reveal>
         <p class="kicker">Projects</p>
-        <h2>Things I&rsquo;ve built</h2>
+        <h2>What I&rsquo;ve built</h2>
       </div>
       <article class="project-featured card-glow" data-reveal>
-        <p class="project-tag">Featured project</p>
-        <h3>KeyVEX</h3>
-        <p>An offline-first password manager. PIN-locked vault, AES-256 encryption, works with no connection and syncs when you&rsquo;re back online.</p>
-        <ul class="chips">
-          <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Firebase</li>
-        </ul>
-        <div class="project-links">
-          <a href="https://keyvex.netlify.app/" target="_blank" rel="noopener noreferrer">Live site &rarr;</a>
-          <a href="https://github.com/abdullahsakiib/keyVEX" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>
+        <div class="project-info">
+          <p class="project-tag">Featured project</p>
+          <h3>KeyVEX</h3>
+          <p class="project-summary">An offline-first password manager.</p>
+          <p class="project-tag">Key features</p>
+          <ul class="project-features">
+            <li>PIN-locked vault</li>
+            <li>AES-256 encryption</li>
+            <li>Works with no connection</li>
+            <li>Syncs when you&rsquo;re back online</li>
+          </ul>
+        </div>
+        <div class="project-side">
+          <div>
+            <p class="project-tag">Built with</p>
+            <ul class="chips">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Firebase</li>
+            </ul>
+          </div>
+          <div>
+            <p class="project-tag">Links</p>
+            <div class="project-links">
+              <a class="btn btn-fill" href="https://keyvex.netlify.app/" target="_blank" rel="noopener noreferrer">Live site &rarr;</a>
+              <a class="btn btn-line" href="https://github.com/abdullahsakiib/keyVEX" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>
+            </div>
+          </div>
         </div>
       </article>
     </div>
@@ -217,14 +197,14 @@
     <div class="wrap">
       <div data-reveal>
         <p class="kicker">Contact</p>
-        <h2>Let&rsquo;s work together</h2>
-        <p class="section-sub">Have a project in mind, or just want to say hello? My inbox is open and I usually reply within a day.</p>
+        <h2>Let&rsquo;s Connect</h2>
+        <p class="section-sub">Have a project in mind, or just want to say hello? Send me a message and I&rsquo;ll get back to you.</p>
       </div>
       <div class="contact-grid">
 
         <!-- Left: how to reach me directly -->
         <div class="contact-info" data-reveal>
-          <p class="status"><span class="status-dot" aria-hidden="true"></span>Inbox open &middot; replies within a day</p>
+          <p class="status"><span class="status-dot" aria-hidden="true"></span>Dhaka, Bangladesh &middot; UTC+6</p>
 
           <p class="fact-label">Email</p>
           <div class="email-row">
@@ -266,6 +246,7 @@
             </button>
             <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
           </div>
+          <p class="form-help">This opens your email app with the message ready to send. If nothing opens, write to me directly at abdullahsakiib@gmail.com.</p>
         </form>
 
       </div>
@@ -283,6 +264,7 @@
 
 <!-- Scripts: small and separate, each one handles a single job -->
 <script src="js/utils.js"></script>
+<script src="js/typing.js"></script>
 <script src="js/reveal.js"></script>
 <script src="js/header.js"></script>
 <script src="js/interactions.js"></script>

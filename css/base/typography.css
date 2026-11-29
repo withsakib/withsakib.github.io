@@ -20,6 +20,7 @@ h2 {
   line-height: 1;
   font-size: clamp(2.3rem, 4.8vw, 3.9rem);
   margin: 0 0 .85rem;
+  text-wrap: balance;      /* avoids a single word on the last line */
 }
 
 /* Card titles */
@@ -51,6 +52,7 @@ strong { font-weight: 600; color: var(--ink); }
 }
 
 .section-sub {
+  text-wrap: pretty;       /* avoids a lone word on the last line */
   color: var(--muted);
   max-width: 38rem;
   font-size: 1.05rem;
