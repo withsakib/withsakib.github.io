@@ -32,8 +32,9 @@
   --line: #e2e7f0;
   --line-dash: #a9bddd;
 
-  /* Dark band used by the contact section and the footer */
-  --band: #324165;
+  /* Dark band used by the contact section and the footer.
+     #1e3a6e is the navy from his colour sample (= theme ink). */
+  --band: #1e3a6e;
 
   /* Spacing scale: sections and cards pull their gaps from here so the
      rhythm stays the same everywhere */

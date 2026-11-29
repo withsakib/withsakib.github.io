@@ -17,6 +17,11 @@
    navy family as the rest of the site. The footer uses the same colour. */
 #contact { background: var(--band); }
 
+/* No gold inside the contact section: the small labels use the pale
+   blue instead, so everything sits with the blue background. */
+#contact .kicker { color: var(--ink-300); }
+#contact .kicker::before { background: var(--ink-300); }
+
 /* ---- Left side ---------------------------------------------------- */
 
 .contact-info { display: flex; flex-direction: column; }
@@ -28,7 +33,7 @@
   font-weight: 400;
   letter-spacing: .12em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--ink-300);
 }
 
 /* Location pill (static, nothing moves) */
@@ -46,7 +51,7 @@
 .status-dot {
   width: 7px; height: 7px;
   border-radius: 50%;
-  background: var(--gold);
+  background: var(--ink-300);
 }
 
 /* Email address with a small copy icon beside it */
@@ -63,7 +68,7 @@
   overflow-wrap: anywhere;
   transition: color .2s ease, border-color .2s ease;
 }
-.email-link:hover { color: var(--gold); border-color: var(--gold); }
+.email-link:hover { color: var(--ink-300); border-color: var(--ink-300); }
 
 /* Round copy button next to the email */
 .copy-btn {
@@ -83,8 +88,8 @@
 }
 .copy-btn:hover {
   transform: translateY(-3px);
-  border-color: var(--gold);
-  background: rgba(233, 184, 92, .12);
+  border-color: var(--ink-300);
+  background: rgba(169, 189, 221, .12);
 }
 
 /* Tooltip under the icon (text comes from the data-tip attribute).
@@ -110,7 +115,7 @@
 
 /* Copy button: the clipboard icon swaps to a tick once copied (class set in interactions.js) */
 .copy-btn .icon-check { display: none; }
-.copy-btn.copied { border-color: var(--gold); background: rgba(233, 184, 92, .15); color: var(--gold); }
+.copy-btn.copied { border-color: var(--ink-300); background: rgba(169, 189, 221, .15); color: var(--ink-300); }
 .copy-btn.copied .icon-copy { display: none; }
 .copy-btn.copied .icon-check { display: block; animation: pop .35s var(--ease); }
 @keyframes pop {
@@ -143,8 +148,8 @@
 }
 .social-pills a:hover {
   transform: translateY(-2px);
-  border-color: var(--gold);
-  background: rgba(233, 184, 92, .12);
+  border-color: var(--ink-300);
+  background: rgba(169, 189, 221, .12);
   color: #fff;
   box-shadow: 0 12px 24px -12px rgba(0, 0, 0, .45);
 }
@@ -155,7 +160,7 @@
   background: rgba(255, 255, 255, .12);
   transition: background .2s ease;
 }
-.social-pills a:hover .pill-icon { background: rgba(233, 184, 92, .28); }
+.social-pills a:hover .pill-icon { background: rgba(169, 189, 221, .28); }
 .social-pills img {
   width: 18px; height: 18px;
   filter: brightness(0) invert(1);      /* the icon files are already white; this keeps them pure white */
@@ -206,7 +211,7 @@
 .form-card textarea { min-height: 150px; }
 
 .form-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
-.form-note { margin: 0; font-size: .9rem; color: var(--gold); }
+.form-note { margin: 0; font-size: .9rem; color: var(--ink-300); }
 .form-help {
   margin: 0;
   padding-top: var(--space-md);
