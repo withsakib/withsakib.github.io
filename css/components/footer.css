@@ -4,9 +4,9 @@
 
 footer {
   padding: 1.75rem 0;
-  /* Same 85% navy as the contact section (#324165) so the bottom of the
-     page is one matched band instead of two different blues. */
-  background: #324165;
+  /* Same band colour as the contact section, so the bottom of the page
+     reads as one piece. */
+  background: var(--band);
   border-top: 1px solid rgba(255, 255, 255, .08);
   color: var(--ink-300);
   font-size: .9rem;

@@ -19,7 +19,7 @@ h2 {
   text-transform: uppercase;
   line-height: 1;
   font-size: clamp(2.3rem, 4.8vw, 3.9rem);
-  margin: 0 0 .85rem;
+  margin: 0 0 1rem;
   text-wrap: balance;      /* avoids a single word on the last line */
 }
 
@@ -41,7 +41,7 @@ strong { font-weight: 600; color: var(--ink); }
   letter-spacing: .25em;
   text-transform: uppercase;
   color: var(--ink-500);
-  margin: 0 0 .75rem;
+  margin: 0 0 1rem;
 }
 .kicker::before {
   content: "";

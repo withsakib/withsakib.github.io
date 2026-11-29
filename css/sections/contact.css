@@ -5,18 +5,17 @@
 
 .contact-grid {
   display: grid;
-  grid-template-columns: .85fr 1.15fr;
-  gap: 3.5rem;
+  /* the left column never gets narrower than the three social pills */
+  grid-template-columns: minmax(28.5rem, 1fr) 1.1fr;
+  gap: var(--space-xl) 3.5rem;
   align-items: start;
-  margin-top: 2.5rem;
+  margin-top: var(--head-gap);
 }
 
-/* ---- Contact background: blue at 85% (theme navy, slightly dark) --- */
-/* The section is .section-dark (#0e1f4a). 70% looked grey and mismatched
-   the theme, so: 85% of that navy mixed with 15% white = #324165 —
-   same navy family as the site, darker than 70%, lighter than 100%.
-   Scoped to #contact so nothing else changes. */
-#contact { background: #324165; }
+/* ---- Contact background ---------------------------------------------
+   Slightly lighter than the darkest ink, so it still feels like the same
+   navy family as the rest of the site. The footer uses the same colour. */
+#contact { background: var(--band); }
 
 /* ---- Left side ---------------------------------------------------- */
 
@@ -36,7 +35,7 @@
 .status {
   display: inline-flex; align-items: center; gap: .65rem;
   align-self: flex-start;
-  margin: 0 0 2.25rem;
+  margin: 0 0 var(--space-lg);
   padding: .45rem 1rem;
   border: 1px solid rgba(255, 255, 255, .14);
   border-radius: 999px;
@@ -53,7 +52,7 @@
 /* Email address with a small copy icon beside it */
 .email-row {
   display: flex; align-items: center; gap: .75rem;
-  margin-bottom: 2.25rem;
+  margin-bottom: var(--space-lg);
 }
 .email-link {
   padding-bottom: 2px;
@@ -66,9 +65,8 @@
 }
 .email-link:hover { color: var(--gold); border-color: var(--gold); }
 
-/* Round icon buttons: copy button and the social icons share this look */
-.copy-btn,
-.social-icons a {
+/* Round copy button next to the email */
+.copy-btn {
   position: relative;
   display: grid; place-items: center;
   flex: none;
@@ -83,8 +81,7 @@
   transition: transform .3s var(--ease), border-color .2s ease,
               background .2s ease, color .2s ease;
 }
-.copy-btn:hover,
-.social-icons a:hover {
+.copy-btn:hover {
   transform: translateY(-3px);
   border-color: var(--gold);
   background: rgba(233, 184, 92, .12);
@@ -121,26 +118,60 @@
   to   { transform: scale(1); opacity: 1; }
 }
 
-/* Social icons */
-.social-icons { display: flex; gap: .85rem; margin: 0; padding: 0; list-style: none; }
-.social-icons img {
-  width: 20px; height: 20px;
-  filter: brightness(0) invert(1);      /* turns the dark icons white */
-  transition: transform .3s var(--ease);
+/* Social links: capsule buttons (like the pills on iOS) with the icon on the
+   left and the full name next to it. They wrap onto a second line if the
+   column is narrow. */
+.social-pills {
+  display: flex; flex-wrap: wrap; gap: var(--space-sm);
+  margin: 0; padding: 0;
+  list-style: none;
 }
-.social-icons a:hover img { transform: scale(1.15); }
+.social-pills a {
+  display: inline-flex; align-items: center; gap: .65rem;
+  height: 3.1rem;
+  padding: 0 1.3rem 0 .5rem;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .07);
+  color: #fff;
+  font-size: .98rem;
+  font-weight: 500;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  transition: transform .3s var(--ease), border-color .2s ease,
+              background .2s ease, box-shadow .3s ease;
+}
+.social-pills a:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+  background: rgba(233, 184, 92, .12);
+  color: #fff;
+  box-shadow: 0 12px 24px -12px rgba(0, 0, 0, .45);
+}
+.pill-icon {
+  display: grid; place-items: center;
+  width: 2.1rem; height: 2.1rem;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .12);
+  transition: background .2s ease;
+}
+.social-pills a:hover .pill-icon { background: rgba(233, 184, 92, .28); }
+.social-pills img {
+  width: 18px; height: 18px;
+  filter: brightness(0) invert(1);      /* the icon files are already white; this keeps them pure white */
+}
 
 /* ---- Right side: form card ---------------------------------------- */
 
 .form-card {
-  display: flex; flex-direction: column; gap: 1.1rem;
-  padding: 2rem;
-  background: rgba(255, 255, 255, .05);
-  border: 1px solid rgba(255, 255, 255, .12);
-  border-radius: 16px;
+  display: flex; flex-direction: column; gap: var(--space-md);
+  padding: var(--space-lg);
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-radius: var(--radius-lg);
 }
 
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
 .field { display: flex; flex-direction: column; gap: .4rem; min-width: 0; }
 
 .form-card label {
@@ -153,9 +184,9 @@
 .form-card input,
 .form-card textarea {
   width: 100%;
-  padding: .9rem 1rem;
-  border: 1px solid rgba(255, 255, 255, .16);
-  border-radius: 12px;
+  padding: .85rem 1rem;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: var(--radius);
   background: rgba(255, 255, 255, .06);
   color: #fff;
   font-family: var(--body);
@@ -174,17 +205,34 @@
 }
 .form-card textarea { min-height: 150px; }
 
-.form-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; margin-top: .4rem; }
+.form-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
 .form-note { margin: 0; font-size: .9rem; color: var(--gold); }
-.form-help { margin: 0; font-size: .85rem; line-height: 1.55; color: var(--ink-300); }
+.form-help {
+  margin: 0;
+  padding-top: var(--space-md);
+  border-top: 1px dashed rgba(255, 255, 255, .16);
+  font-size: .85rem;
+  line-height: 1.6;
+  color: var(--ink-300);
+}
 
 /* Send button: the arrow slides forward on hover */
 .btn-send { display: inline-flex; align-items: center; gap: .6rem; }
 .btn-send svg { transition: transform .3s var(--ease); }
 .btn-send:hover svg { transform: translateX(4px); }
 
+/* Below laptop width: info on top, form underneath, so nothing gets squeezed */
+@media (max-width: 1000px) {
+  .contact-grid { grid-template-columns: 1fr; gap: var(--space-xl); }
+}
+
 @media (max-width: 760px) {
-  .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
   .form-card { padding: 1.4rem; }
   .form-row { grid-template-columns: 1fr; }
+}
+
+/* Small phones: the three pills stack and fill the width */
+@media (max-width: 480px) {
+  .social-pills { flex-direction: column; }
+  .social-pills a { width: 100%; }
 }

@@ -57,8 +57,7 @@
   .skill-group.done:hover,
   .project-featured.done:hover,
   .copy-btn:hover,
-  .social-icons a:hover,
-  .social-icons a:hover img,
+  .social-pills a:hover,
   .btn:hover, .btn:active,
   .btn-send:hover svg { transform: none; }
 }

@@ -30,13 +30,24 @@ sa-kib-portfolio/
 
 | I want to change…                     | Edit                                  |
 | ------------------------------------- | ------------------------------------- |
-| Colours, fonts, shadows               | `css/base/tokens.css`                 |
+| Colours, fonts, shadows, spacing scale | `css/base/tokens.css`                 |
 | The words typed in the hero           | `words` list in `js/typing.js`        |
 | About text, skills, project, contact  | `index.html`                          |
 | Name in the header (top-left logo)    | `.logo` link in `index.html` (`Sa Kib`) |
 | Browser tab title                     | `<title>` in `index.html`             |
 | Email address                         | `index.html` and `js/contact-form.js`, `js/interactions.js` |
 | Portrait photo                        | replace `assets/images/portrait.jpg` (keep roughly the same shape) |
+
+## Spacing
+
+All gaps come from the scale at the top of `css/base/tokens.css` (`--space-xs` to `--space-xl`,
+`--section-y` for the space above and below each section, `--head-gap` between a section title
+and its content). Change a value there and the whole page follows.
+
+## Social links
+
+The three links in the Contact section are capsule buttons (icon + full name). To add another one,
+copy a `<li>` inside `.social-pills` in `index.html`. Styles are in `css/sections/contact.css`.
 
 ## Font weights
 

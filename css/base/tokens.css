@@ -32,6 +32,23 @@
   --line: #e2e7f0;
   --line-dash: #a9bddd;
 
+  /* Dark band used by the contact section and the footer */
+  --band: #324165;
+
+  /* Spacing scale: sections and cards pull their gaps from here so the
+     rhythm stays the same everywhere */
+  --space-xs: .5rem;
+  --space-sm: .75rem;
+  --space-md: 1.25rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --section-y: clamp(4.5rem, 9vw, 7rem);   /* top and bottom padding of each section */
+  --head-gap: clamp(2rem, 4vw, 3rem);      /* section title to its content */
+
+  /* Corners */
+  --radius: 14px;
+  --radius-lg: 18px;
+
   /* Fonts */
   --display: "Anton", "Arial Narrow", sans-serif;
   --body: "Fraunces", Georgia, serif;
