@@ -6,59 +6,95 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#1e3a6e">
 
-  <title>Abdullah Sakib | Web Developer, Dhaka, Bangladesh</title>
-  <meta name="description" content="Portfolio of Abdullah Al Sakib, an aspiring full-stack developer from Dhaka, Bangladesh. Web development, problem solving and product building.">
+  <title>Abdullah Al Sakib (Abdullah Sakib) | Web Developer, Dhaka</title>
+  <meta name="description" content="Abdullah Al Sakib (Abdullah Sakib) is a web developer from Dhaka, Bangladesh. See his portfolio, skills and KeyVEX, an offline-first password manager.">
   <meta name="author" content="Abdullah Al Sakib">
-  <meta name="robots" content="index, follow">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="google-site-verification" content="zokaDOxFs5E-tnX3jmnp55BAM886WnHncscryAhHK74">
   <link rel="canonical" href="https://withsakib.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Abdullah Al Sakib">
   <meta property="og:url" content="https://withsakib.github.io/">
-  <meta property="og:title" content="Abdullah Sakib | Web Developer, Dhaka, Bangladesh">
+  <meta property="og:title" content="Abdullah Al Sakib (Abdullah Sakib) | Web Developer, Dhaka">
   <meta property="og:description" content="I build web experiences with a focus on clean design, practical functionality, and thoughtful engineering.">
-  <meta property="og:image" content="https://withsakib.github.io/assets/images/portrait.jpg">
-  <meta property="og:image:alt" content="Portrait of Abdullah Al Sakib">
-  <meta property="og:image:width" content="1100">
-  <meta property="og:image:height" content="1197">
+  <meta property="og:image" content="https://withsakib.github.io/assets/images/og-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Abdullah Al Sakib, aspiring full-stack developer from Dhaka, Bangladesh">
+  <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Abdullah Sakib | Web Developer, Dhaka, Bangladesh">
+  <meta name="twitter:title" content="Abdullah Al Sakib (Abdullah Sakib) | Web Developer, Dhaka">
   <meta name="twitter:description" content="I build web experiences with a focus on clean design, practical functionality, and thoughtful engineering.">
-  <meta name="twitter:image" content="https://withsakib.github.io/assets/images/portrait.jpg">
+  <meta name="twitter:image" content="https://withsakib.github.io/assets/images/og-card.jpg">
+  <meta name="twitter:image:alt" content="Abdullah Al Sakib, aspiring full-stack developer from Dhaka, Bangladesh">
 
   <!-- Structured data: tells Google this page is a person, and which profiles are his -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Abdullah Al Sakib",
-    "alternateName": "Abdullah Sakib",
-    "url": "https://withsakib.github.io/",
-    "image": "https://withsakib.github.io/assets/images/portrait.jpg",
-    "jobTitle": "Aspiring Full-Stack Developer",
-    "description": "Portfolio of Abdullah Al Sakib, an aspiring full-stack developer from Dhaka, Bangladesh. Web development, problem solving and product building.",
-    "knowsAbout": ["Web Development", "JavaScript", "HTML", "CSS", "Problem Solving", "AI and Automations"],
-    "address": { "@type": "PostalAddress", "addressLocality": "Dhaka", "addressCountry": "BD" },
-    "sameAs": [
-      "https://github.com/abdullahsakiib",
-      "https://www.linkedin.com/in/abdullah-al-sakib-b61551431",
-      "https://www.instagram.com/sakib4suree",
-      "https://www.instagram.com/abdullahsakiib1",
-      "https://www.facebook.com/sakib4suree"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://withsakib.github.io/#website",
+        "url": "https://withsakib.github.io/",
+        "name": "Abdullah Al Sakib",
+        "alternateName": ["Abdullah Sakib", "Sa Kib"],
+        "inLanguage": "en",
+        "publisher": { "@id": "https://withsakib.github.io/#person" }
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://withsakib.github.io/#profilepage",
+        "url": "https://withsakib.github.io/",
+        "name": "Abdullah Al Sakib (Abdullah Sakib) | Web Developer, Dhaka",
+        "isPartOf": { "@id": "https://withsakib.github.io/#website" },
+        "mainEntity": { "@id": "https://withsakib.github.io/#person" },
+        "dateModified": "2026-11-30"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://withsakib.github.io/#person",
+        "name": "Abdullah Al Sakib",
+        "alternateName": ["Abdullah Sakib", "Sakib"],
+        "url": "https://withsakib.github.io/",
+        "mainEntityOfPage": { "@id": "https://withsakib.github.io/#profilepage" },
+        "image": "https://withsakib.github.io/assets/images/portrait.jpg",
+        "jobTitle": "Aspiring Full-Stack Developer",
+        "description": "Abdullah Al Sakib is an aspiring full-stack developer from Dhaka, Bangladesh.",
+        "knowsAbout": ["Web Development", "JavaScript", "HTML", "CSS", "PHP", "Laravel", "Problem Solving", "AI and Automations"],
+        "homeLocation": { "@type": "Place", "name": "Dhaka, Bangladesh" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Dhaka", "addressCountry": "BD" },
+        "sameAs": [
+          "https://github.com/abdullahsakiib",
+          "https://www.linkedin.com/in/abdullah-al-sakib-b61551431",
+          "https://www.instagram.com/sakib4suree",
+          "https://www.instagram.com/abdullahsakiib1",
+          "https://www.facebook.com/sakib4suree"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "KeyVEX",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Web",
+        "description": "An offline-first password manager with a PIN-locked vault and AES-256 encryption.",
+        "url": "https://keyvex.netlify.app/",
+        "author": { "@id": "https://withsakib.github.io/#person" }
+      }
     ]
   }
   </script>
 
-  <!-- Tiny favicon built into the page, so the browser doesn't go looking for a favicon.ico file -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%231e3a6e%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-family=%27Georgia,serif%27 font-size=%2738%27 font-weight=%27600%27 text-anchor=%27middle%27 fill=%27%23ffffff%27%3EA%3C/text%3E%3Ccircle cx=%2750%27 cy=%2748%27 r=%275%27 fill=%27%23e9b85c%27/%3E%3C/svg%3E">
+  <!-- Favicon files (also used by Google in search results) -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
   <!-- Fonts: Anton for section titles, Fraunces for text, JetBrains Mono for small labels -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-  <!-- Start loading the portrait early, because it is the first big thing people see -->
-  <link rel="preload" as="image" href="assets/images/portrait.jpg">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <!-- Adds a "js" class to the page when JavaScript is on. The scroll animations in the CSS
        only hide things when this class is there, so nothing stays hidden without JavaScript.
@@ -93,7 +129,7 @@
 <!-- ========== Header ========== -->
 <header id="header">
   <div class="wrap nav-wrap">
-    <a href="#home" class="logo" aria-label="Sa Kib, home">Sa Kib<span class="logo-dot">.</span></a>
+    <a href="#home" class="logo" aria-label="Sa Kib – Abdullah Al Sakib, home">Sa Kib<span class="logo-dot">.</span></a>
 
     <nav id="nav" aria-label="Main">
       <a href="#home">Home</a>
@@ -133,7 +169,7 @@
       </div>
 
       <div class="hero-photo">
-        <img src="assets/images/portrait.jpg" alt="Portrait of Abdullah Al Sakib" width="440" height="480" fetchpriority="high">
+        <img src="assets/images/portrait.jpg" srcset="assets/images/portrait-440.webp 440w, assets/images/portrait-880.webp 880w" sizes="(max-width: 900px) 90vw, 440px" alt="Portrait of Abdullah Al Sakib" width="440" height="480" fetchpriority="high">
       </div>
 
     </div>
@@ -163,7 +199,7 @@
 
         <!-- Right column: the typing illustration -->
         <div class="work-slot" data-reveal>
-          <img src="assets/images/about-working.gif" alt="Animated illustration of a developer typing on a laptop">
+          <img src="assets/images/about-working.webp" alt="Animated illustration of a developer typing on a laptop" width="640" height="640" loading="lazy" decoding="async">
         </div>
 
       </div>
@@ -302,9 +338,9 @@
           <p class="fact-label">Find me online</p>
           <!-- To add another link, copy one <li> and change the link, icon and name -->
           <ul class="social-pills">
-            <li><a href="https://github.com/abdullahsakiib" target="_blank" rel="noopener noreferrer"><span class="pill-icon"><img src="assets/icons/github.svg" alt="" width="18" height="18"></span>GitHub</a></li>
-            <li><a href="https://www.instagram.com/sakib4suree" target="_blank" rel="noopener noreferrer"><span class="pill-icon"><img src="assets/icons/instagram.svg" alt="" width="18" height="18"></span>Instagram</a></li>
-            <li><a href="https://www.facebook.com/sakib4suree" target="_blank" rel="noopener noreferrer"><span class="pill-icon"><img src="assets/icons/facebook.svg" alt="" width="18" height="18"></span>Facebook</a></li>
+            <li><a href="https://github.com/abdullahsakiib" target="_blank" rel="me noopener noreferrer"><span class="pill-icon"><img src="assets/icons/github.svg" alt="" width="18" height="18"></span>GitHub</a></li>
+            <li><a href="https://www.instagram.com/sakib4suree" target="_blank" rel="me noopener noreferrer"><span class="pill-icon"><img src="assets/icons/instagram.svg" alt="" width="18" height="18"></span>Instagram</a></li>
+            <li><a href="https://www.facebook.com/sakib4suree" target="_blank" rel="me noopener noreferrer"><span class="pill-icon"><img src="assets/icons/facebook.svg" alt="" width="18" height="18"></span>Facebook</a></li>
           </ul>
         </div>
 
