@@ -1,19 +1,27 @@
-/* ------------------------------------------------------------------
-   Tokens
-   Every colour, font and shadow lives here so the rest of the CSS can
-   just say var(--something). Change a value once and the whole site
-   follows.
+/* tokens.css
+   All the shared values live here: colors, spacing, fonts and shadows.
+   Change a value once and the whole site follows.
 
-   Theme taken from Khalid Farhan's site: navy ink, one gold accent,
-   dashed dividers and slow, calm motion.
-------------------------------------------------------------------- */
+   Look of the site: navy ink, one gold accent, dashed dividers and slow, calm motion.
+
+   Screen widths (breakpoints) used in the CSS files. CSS variables can't be used
+   inside @media, so they are written out in each file:
+     1000px  laptop and below
+     900px   tablet
+     760px   phone (mobile menu starts here)
+     560px   small phone (skills in one column)
+     480px   very small phone (social buttons stack)
+*/
 
 :root {
   /* Backgrounds */
   --paper: #ffffff;
   --paper-soft: #f7f9fc;
   --paper-deep: #f2f5fa;
-  --wash: #cad9df;        /* pale blue-grey, sampled from the About illustration */
+  --wash: #cad9df;        /* pale blue-grey, taken from the About illustration */
+  --wash-mid: #dde8ec;    /* middle of the About background gradient */
+  --wash-end: #fdfdfd;    /* bottom of the About background gradient */
+  --hero-end: #eef4f6;    /* bottom of the hero background gradient */
 
   /* Navy ink, from darkest to lightest */
   --ink-900: #0e1f4a;
@@ -23,40 +31,43 @@
   --ink-400: #5b7cb8;
   --ink-300: #a9bddd;
 
-  /* Accent: use sparingly, it's only for small details */
+  /* Accent color: only for small details */
   --gold: #e9b85c;
 
-  /* Roles */
+  /* Text and line colors */
   --text: var(--ink);
-  --muted: #4d6a9f;       /* body copy on light backgrounds */
+  --muted: #4d6a9f;       /* paragraph text on light backgrounds */
   --line: #e2e7f0;
   --line-dash: #a9bddd;
 
-  /* Dark band used by the contact section and the footer.
-     #1e3a6e is the navy from his colour sample (= theme ink). */
+  /* Dark band used by the contact section and the footer (same navy as --ink) */
   --band: #1e3a6e;
 
-  /* Spacing scale: sections and cards pull their gaps from here so the
-     rhythm stays the same everywhere */
+  /* Spacing scale. Sections and cards take their gaps from here
+     so the spacing feels the same everywhere. */
   --space-xs: .5rem;
   --space-sm: .75rem;
   --space-md: 1.25rem;
   --space-lg: 2rem;
   --space-xl: 3rem;
-  --section-y: clamp(4.5rem, 9vw, 7rem);   /* top and bottom padding of each section */
-  --head-gap: clamp(2rem, 4vw, 3rem);      /* section title to its content */
+  --section-y: clamp(4.5rem, 9vw, 7rem);   /* space above and below each section */
+  --head-gap: clamp(2rem, 4vw, 3rem);      /* space between a section title and its content */
 
-  /* Corners */
+  /* Rounded corners */
   --radius: 14px;
   --radius-lg: 18px;
+
+  /* Header height (the mobile menu opens right under it) */
+  --header-height: 4.25rem;
 
   /* Fonts */
   --display: "Anton", "Arial Narrow", sans-serif;
   --body: "Fraunces", Georgia, serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
 
-  /* Depth and motion */
+  /* Shadows and motion */
   --shadow: 0 12px 32px -12px rgba(14, 31, 74, .28);
   --shadow-lg: 0 22px 48px -18px rgba(14, 31, 74, .38);
+  --shadow-btn: 0 14px 28px -10px rgba(14, 31, 74, .5);   /* hover shadow of the navy buttons */
   --ease: cubic-bezier(.22, .61, .36, 1);
 }

@@ -1,9 +1,7 @@
-/* ------------------------------------------------------------------
-   Projects: the featured KeyVEX card.
-   Left: what it is and what it does. Right: stack and links.
-   (There is no screenshot in the project files yet. When one is added,
-   see the README for where it goes.)
-------------------------------------------------------------------- */
+/* projects.css
+   The featured KeyVEX card.
+   Left: what it is and what it does. Right: tech stack and links.
+   (There is no screenshot yet. The README explains where to add one.) */
 
 .project-featured {
   display: grid;
@@ -16,7 +14,10 @@
   border-radius: var(--radius);
 }
 
-.project-info, .project-side { min-width: 0; }
+.project-info,
+.project-side {
+  min-width: 0;
+}
 
 /* Small mono labels: "Featured project", "Key features", "Built with", "Links" */
 .project-tag {
@@ -41,33 +42,51 @@
   color: var(--muted);
 }
 
-/* Key features: short bullets with a small gold marker */
-.project-info .project-tag:not(:first-child) { margin-top: 1.5rem; }
+/* Space above the "Key features" label */
+.project-info .project-tag:not(:first-child) {
+  margin-top: 1.5rem;
+}
 
+/* Key features: short bullets with a small gold dot */
 .project-features {
-  display: flex; flex-direction: column; gap: .5rem;
-  margin: 0; padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  margin: 0;
+  padding: 0;
   list-style: none;
   color: var(--ink-600);
 }
-.project-features li { position: relative; padding-left: 1.1rem; }
+
+.project-features li {
+  position: relative;
+  padding-left: 1.1rem;
+}
+
 .project-features li::before {
   content: "";
-  position: absolute; left: 0; top: .72em;
-  width: 5px; height: 5px;
+  position: absolute;
+  left: 0;
+  top: .72em;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   background: var(--gold);
 }
 
-/* Right-hand panel, same dashed frame as the other panels on the site */
+/* Right-hand panel, with the same dashed frame as the other panels on the site */
 .project-side {
-  display: flex; flex-direction: column; justify-content: center; gap: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
   padding: var(--space-lg);
   background: var(--paper);
   border: 1.5px dashed var(--line-dash);
   border-radius: var(--radius);
 }
-/* A thin dashed rule between "Built with" and "Links" */
+
+/* Thin dashed line between "Built with" and "Links" */
 .project-side > div + div {
   padding-top: 1.5rem;
   border-top: 1px dashed var(--line);
@@ -75,10 +94,14 @@
 
 /* Tech pills */
 .chips {
-  display: flex; flex-wrap: wrap; gap: .5rem;
-  margin: 0; padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
+
 .chips li {
   padding: .25rem .8rem;
   border: 1px solid var(--line-dash);
@@ -88,13 +111,32 @@
   color: var(--ink-600);
 }
 
-.project-links { display: flex; flex-wrap: wrap; gap: .75rem; }
-.project-links .btn { padding: .7rem 1.35rem; font-size: .92rem; }
-
-@media (max-width: 900px) {
-  .project-featured { grid-template-columns: 1fr; gap: 2rem; }
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
 }
+
+.project-links .btn {
+  padding: .7rem 1.35rem;
+  font-size: .92rem;
+}
+
+/* Tablet: info on top, panel underneath */
+@media (max-width: 900px) {
+  .project-featured {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+/* Phone: less padding */
 @media (max-width: 760px) {
-  .project-featured { padding: 1.5rem; }
-  .project-side { padding: var(--space-md); }
+  .project-featured {
+    padding: 1.5rem;
+  }
+
+  .project-side {
+    padding: var(--space-md);
+  }
 }

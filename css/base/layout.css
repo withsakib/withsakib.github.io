@@ -1,6 +1,5 @@
-/* ------------------------------------------------------------------
-   Layout helpers shared by every section
-------------------------------------------------------------------- */
+/* layout.css
+   Layout helpers used by every section. */
 
 /* Centered content column */
 .wrap {
@@ -9,13 +8,39 @@
   padding: 0 1.5rem;
 }
 
-/* Each full-width band of the page */
-.section { padding: var(--section-y) 0; }
+/* Every full-width band of the page */
+.section {
+  padding: var(--section-y) 0;
+}
 
-.section-alt { background: var(--paper-deep); }
+/* Band with a slightly darker background (Skills) */
+.section-alt {
+  background: var(--paper-deep);
+}
 
-.section-dark { background: var(--ink-900); color: #fff; }
-.section-dark h2 { color: #fff; }
-.section-dark strong { color: #fff; }
-.section-dark .kicker { color: var(--gold); }
-.section-dark .section-sub { color: var(--ink-300); }
+/* Dark navy band (Contact). The kicker uses the pale blue here, not gold,
+   so everything sits nicely on the blue background. */
+.section-dark {
+  background: var(--band);
+  color: #fff;
+}
+
+.section-dark h2 {
+  color: #fff;
+}
+
+.section-dark strong {
+  color: #fff;
+}
+
+.section-dark .kicker {
+  color: var(--ink-300);
+}
+
+.section-dark .kicker::before {
+  background: var(--ink-300);
+}
+
+.section-dark .section-sub {
+  color: var(--ink-300);
+}

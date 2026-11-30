@@ -1,30 +1,23 @@
-/* ------------------------------------------------------------------
-   Contact: dark navy section.
-   Left: status, email and small social icons. Right: the message form.
-------------------------------------------------------------------- */
+/* contact.css
+   Dark navy section.
+   Left: location, email and social buttons. Right: the message form.
+   (The navy background and the pale blue label colors are set by .section-dark in base/layout.css) */
 
 .contact-grid {
   display: grid;
-  /* the left column never gets narrower than the three social pills */
+  /* the left column never gets narrower than the three social buttons */
   grid-template-columns: minmax(28.5rem, 1fr) 1.1fr;
   gap: var(--space-xl) 3.5rem;
   align-items: start;
   margin-top: var(--head-gap);
 }
 
-/* ---- Contact background ---------------------------------------------
-   Slightly lighter than the darkest ink, so it still feels like the same
-   navy family as the rest of the site. The footer uses the same colour. */
-#contact { background: var(--band); }
+/* ---------- Left side ---------- */
 
-/* No gold inside the contact section: the small labels use the pale
-   blue instead, so everything sits with the blue background. */
-#contact .kicker { color: var(--ink-300); }
-#contact .kicker::before { background: var(--ink-300); }
-
-/* ---- Left side ---------------------------------------------------- */
-
-.contact-info { display: flex; flex-direction: column; }
+.contact-info {
+  display: flex;
+  flex-direction: column;
+}
 
 .fact-label {
   margin-bottom: .6rem;
@@ -36,9 +29,11 @@
   color: var(--ink-300);
 }
 
-/* Location pill (static, nothing moves) */
+/* Location pill (it doesn't move) */
 .status {
-  display: inline-flex; align-items: center; gap: .65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
   align-self: flex-start;
   margin: 0 0 var(--space-lg);
   padding: .45rem 1rem;
@@ -48,17 +43,22 @@
   font-size: .88rem;
   color: var(--ink-300);
 }
+
 .status-dot {
-  width: 7px; height: 7px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--ink-300);
 }
 
-/* Email address with a small copy icon beside it */
+/* Email address with the small copy button next to it */
 .email-row {
-  display: flex; align-items: center; gap: .75rem;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
   margin-bottom: var(--space-lg);
 }
+
 .email-link {
   padding-bottom: 2px;
   border-bottom: 1px solid rgba(255, 255, 255, .25);
@@ -68,14 +68,20 @@
   overflow-wrap: anywhere;
   transition: color .2s ease, border-color .2s ease;
 }
-.email-link:hover { color: var(--ink-300); border-color: var(--ink-300); }
 
-/* Round copy button next to the email */
+.email-link:hover {
+  color: var(--ink-300);
+  border-color: var(--ink-300);
+}
+
+/* Round copy button */
 .copy-btn {
   position: relative;
-  display: grid; place-items: center;
+  display: grid;
+  place-items: center;
   flex: none;
-  width: 2.75rem; height: 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
   min-height: 0;
   padding: 0;
   border: 1px solid rgba(255, 255, 255, .16);
@@ -86,17 +92,20 @@
   transition: transform .3s var(--ease), border-color .2s ease,
               background .2s ease, color .2s ease;
 }
+
 .copy-btn:hover {
   transform: translateY(-3px);
   border-color: var(--ink-300);
   background: rgba(169, 189, 221, .12);
 }
 
-/* Tooltip under the icon (text comes from the data-tip attribute).
-   It sits below so it never covers the labels above the icons. */
+/* Tooltip under the button. The text comes from the data-tip attribute.
+   It sits below so it never covers the labels above. */
 [data-tip]::after {
   content: attr(data-tip);
-  position: absolute; top: calc(100% + 10px); left: 50%;
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
   padding: .3rem .65rem;
   border-radius: 6px;
   background: #fff;
@@ -110,29 +119,59 @@
   transform: translate(-50%, -4px);
   transition: opacity .2s ease, transform .2s var(--ease);
 }
-[data-tip]:hover::after,
-[data-tip]:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
 
-/* Copy button: the clipboard icon swaps to a tick once copied (class set in interactions.js) */
-.copy-btn .icon-check { display: none; }
-.copy-btn.copied { border-color: var(--ink-300); background: rgba(169, 189, 221, .15); color: var(--ink-300); }
-.copy-btn.copied .icon-copy { display: none; }
-.copy-btn.copied .icon-check { display: block; animation: pop .35s var(--ease); }
-@keyframes pop {
-  from { transform: scale(.5); opacity: 0; }
-  to   { transform: scale(1); opacity: 1; }
+[data-tip]:hover::after,
+[data-tip]:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
-/* Social links: capsule buttons (like the pills on iOS) with the icon on the
-   left and the full name next to it. They wrap onto a second line if the
-   column is narrow. */
+/* After copying, the clipboard icon swaps to a tick (the "copied" class is added in js/interactions.js) */
+.copy-btn .icon-check {
+  display: none;
+}
+
+.copy-btn.copied {
+  border-color: var(--ink-300);
+  background: rgba(169, 189, 221, .15);
+  color: var(--ink-300);
+}
+
+.copy-btn.copied .icon-copy {
+  display: none;
+}
+
+.copy-btn.copied .icon-check {
+  display: block;
+  animation: pop .35s var(--ease);
+}
+
+@keyframes pop {
+  from {
+    transform: scale(.5);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Social links: pill buttons with the icon on the left and the name next to it.
+   They wrap onto a second line if the column is narrow. */
 .social-pills {
-  display: flex; flex-wrap: wrap; gap: var(--space-sm);
-  margin: 0; padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
+
 .social-pills a {
-  display: inline-flex; align-items: center; gap: .65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
   height: 3.1rem;
   padding: 0 1.3rem 0 .5rem;
   border: 1px solid rgba(255, 255, 255, .18);
@@ -146,6 +185,7 @@
   transition: transform .3s var(--ease), border-color .2s ease,
               background .2s ease, box-shadow .3s ease;
 }
+
 .social-pills a:hover {
   transform: translateY(-2px);
   border-color: var(--ink-300);
@@ -153,31 +193,53 @@
   color: #fff;
   box-shadow: 0 12px 24px -12px rgba(0, 0, 0, .45);
 }
+
+/* Round background behind the icon */
 .pill-icon {
-  display: grid; place-items: center;
-  width: 2.1rem; height: 2.1rem;
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
   border-radius: 50%;
   background: rgba(255, 255, 255, .12);
   transition: background .2s ease;
 }
-.social-pills a:hover .pill-icon { background: rgba(169, 189, 221, .28); }
-.social-pills img {
-  width: 18px; height: 18px;
-  filter: brightness(0) invert(1);      /* the icon files are already white; this keeps them pure white */
+
+.social-pills a:hover .pill-icon {
+  background: rgba(169, 189, 221, .28);
 }
 
-/* ---- Right side: form card ---------------------------------------- */
+.social-pills img {
+  width: 18px;
+  height: 18px;
+  filter: brightness(0) invert(1);   /* the icon files are already white, this keeps them pure white */
+}
+
+/* ---------- Right side: the form ---------- */
 
 .form-card {
-  display: flex; flex-direction: column; gap: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
   padding: var(--space-lg);
   background: rgba(255, 255, 255, .06);
   border: 1px solid rgba(255, 255, 255, .14);
   border-radius: var(--radius-lg);
 }
 
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); }
-.field { display: flex; flex-direction: column; gap: .4rem; min-width: 0; }
+/* Name and email side by side */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  min-width: 0;
+}
 
 .form-card label {
   font-size: .92rem;
@@ -200,18 +262,36 @@
   resize: vertical;
   transition: border-color .2s ease, box-shadow .2s ease;
 }
+
 .form-card input::placeholder,
-.form-card textarea::placeholder { color: var(--ink-300); }
+.form-card textarea::placeholder {
+  color: var(--ink-300);
+}
 
 .form-card input:focus,
 .form-card textarea:focus {
   border-color: var(--ink-300);
   box-shadow: 0 0 0 3px rgba(169, 189, 221, .3);
 }
-.form-card textarea { min-height: 150px; }
 
-.form-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
-.form-note { margin: 0; font-size: .9rem; color: var(--ink-300); }
+.form-card textarea {
+  min-height: 150px;
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Small message next to the send button */
+.form-note {
+  margin: 0;
+  font-size: .9rem;
+  color: var(--ink-300);
+}
+
 .form-help {
   margin: 0;
   padding-top: var(--space-md);
@@ -222,22 +302,48 @@
 }
 
 /* Send button: the arrow slides forward on hover */
-.btn-send { display: inline-flex; align-items: center; gap: .6rem; }
-.btn-send svg { transition: transform .3s var(--ease); }
-.btn-send:hover svg { transform: translateX(4px); }
+.btn-send {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+}
+
+.btn-send svg {
+  transition: transform .3s var(--ease);
+}
+
+.btn-send:hover svg {
+  transform: translateX(4px);
+}
+
+/* ---------- Smaller screens ---------- */
 
 /* Below laptop width: info on top, form underneath, so nothing gets squeezed */
 @media (max-width: 1000px) {
-  .contact-grid { grid-template-columns: 1fr; gap: var(--space-xl); }
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
 }
 
+/* Phone: less padding, and name/email stack */
 @media (max-width: 760px) {
-  .form-card { padding: 1.4rem; }
-  .form-row { grid-template-columns: 1fr; }
+  .form-card {
+    padding: 1.4rem;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
 }
 
-/* Small phones: the three pills stack and fill the width */
+/* Small phone: the three social buttons stack and fill the width */
 @media (max-width: 480px) {
-  .social-pills { flex-direction: column; }
-  .social-pills a { width: 100%; }
+  .social-pills {
+    flex-direction: column;
+  }
+
+  .social-pills a {
+    width: 100%;
+  }
 }

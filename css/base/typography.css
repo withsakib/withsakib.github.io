@@ -1,15 +1,18 @@
-/* ------------------------------------------------------------------
-   Typography
+/* typography.css
+   Headings, small labels and text styles.
 
-   Not everything should shout, so the weights are spread out:
-     Anton (already very bold) ..... section titles only
-     Fraunces 600 .................. card titles, "Al Sakib", <strong>
-     Fraunces 500 .................. nav, facts, buttons, email
-     Fraunces 400 / Mono 400 ....... paragraphs, small labels
-     Fraunces 300 .................. "Abdullah" in the hero
-------------------------------------------------------------------- */
+   The font weights are spread out so not everything shouts:
+     Anton (already very bold) ... section titles only
+     Fraunces 600 ................ card titles, "Al Sakib", <strong>
+     Fraunces 500 ................ nav, facts, buttons, email
+     Fraunces 400 / Mono 400 ..... paragraphs, small labels
+     Fraunces 300 ................ "Abdullah" in the hero
+*/
 
-h1, h2, h3 { margin: 0; line-height: 1.1; }
+h1, h2, h3 {
+  margin: 0;
+  line-height: 1.1;
+}
 
 /* Section titles: the one loud thing in each section */
 h2 {
@@ -20,7 +23,7 @@ h2 {
   line-height: 1;
   font-size: clamp(2.3rem, 4.8vw, 3.9rem);
   margin: 0 0 1rem;
-  text-wrap: balance;      /* avoids a single word on the last line */
+  text-wrap: balance;   /* stops a single word sitting alone on the last line */
 }
 
 /* Card titles */
@@ -30,11 +33,16 @@ h3 {
   letter-spacing: 0;
 }
 
-strong { font-weight: 600; color: var(--ink); }
+strong {
+  font-weight: 600;
+  color: var(--ink);
+}
 
-/* Small monospace label above each section title, with a gold tick */
+/* Small monospace label above each section title, with a gold line in front */
 .kicker {
-  display: flex; align-items: center; gap: .75rem;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
   font-family: var(--mono);
   font-size: .8rem;
   font-weight: 400;
@@ -43,16 +51,19 @@ strong { font-weight: 600; color: var(--ink); }
   color: var(--ink-500);
   margin: 0 0 1rem;
 }
+
 .kicker::before {
   content: "";
   flex: none;
-  width: 1.75rem; height: 2px;
+  width: 1.75rem;
+  height: 2px;
   background: var(--gold);
   border-radius: 2px;
 }
 
+/* Short paragraph under a section title */
 .section-sub {
-  text-wrap: pretty;       /* avoids a lone word on the last line */
+  text-wrap: pretty;   /* stops a lone word on the last line */
   color: var(--muted);
   max-width: 38rem;
   font-size: 1.05rem;

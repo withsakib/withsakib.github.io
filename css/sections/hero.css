@@ -1,16 +1,17 @@
-/* ------------------------------------------------------------------
-   Hero: name, title, intro, keywords, buttons and the portrait
-------------------------------------------------------------------- */
+/* hero.css
+   The first screen: name, typing line, intro, buttons and the portrait. */
 
 .hero {
   position: relative;
-  display: flex; align-items: center;
+  display: flex;
+  align-items: center;
   min-height: min(88vh, 52rem);
   padding: 7rem 0 var(--section-y);
-  /* A faint blue wash behind the photo so it blends into the page */
+  /* A faint blue glow behind the photo so it blends into the page.
+     The rgba color below is --wash with some transparency. */
   background:
     radial-gradient(60rem 36rem at 88% 40%, rgba(202, 217, 223, .55), transparent 70%),
-    linear-gradient(180deg, #ffffff 0%, #eef4f6 100%);
+    linear-gradient(180deg, #ffffff 0%, var(--hero-end) 100%);
 }
 
 .hero-grid {
@@ -21,9 +22,11 @@
   width: 100%;
 }
 
-/* "Hello, I'm" with a gold tick in front */
+/* "Hello, I'm" with a gold line in front */
 .hero-eyebrow {
-  display: flex; align-items: center; gap: .75rem;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
   margin-bottom: 1.4rem;
   font-family: var(--mono);
   font-size: .85rem;
@@ -32,9 +35,11 @@
   text-transform: uppercase;
   color: var(--ink-500);
 }
+
 .hero-eyebrow::before {
   content: "";
-  width: 1.75rem; height: 2px;
+  width: 1.75rem;
+  height: 2px;
   background: var(--gold);
   border-radius: 2px;
 }
@@ -49,10 +54,16 @@
   text-transform: uppercase;
   color: var(--ink);
 }
-.h1-light { font-weight: 300; }
-.h1-strong { font-weight: 600; }
 
-/* "What I Do ..." line (words are typed by js/typing.js) */
+.h1-light {
+  font-weight: 300;
+}
+
+.h1-strong {
+  font-weight: 600;
+}
+
+/* "What I Do ..." line. The words are typed by js/typing.js */
 .typing {
   min-height: 1.4em;
   margin: 1.5rem 0 0;
@@ -62,20 +73,32 @@
   font-weight: 500;
   color: var(--ink-600);
 }
-.typing-static { color: var(--ink); }
 
-/* The words that type in run a little lighter than the fixed text */
-.typed { opacity: .92; }
+.typing-static {
+  color: var(--ink);
+}
 
+/* The typed words are a little lighter than the fixed text */
+.typed {
+  opacity: .92;
+}
+
+/* Blinking cursor after the typed word */
 .caret {
   display: inline-block;
-  width: 2px; height: 1.2em;
+  width: 2px;
+  height: 1.2em;
   margin-left: 2px;
   background: var(--ink-400);
   vertical-align: text-bottom;
   animation: blink 1s step-end infinite;
 }
-@keyframes blink { 50% { opacity: 0; } }
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
 
 .hero-intro {
   max-width: 34rem;
@@ -85,41 +108,92 @@
   color: var(--muted);
 }
 
-.hero-cta { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }
-.hero-cta .btn { padding: .95rem 1.9rem; font-size: 1.02rem; }
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
 
-/* Portrait
-   The photo's backdrop is the same pale blue-grey as the About picture, and it
-   gets the same dashed frame and rounded corners so the two read as a pair. */
-.hero-photo { position: relative; width: fit-content; margin: 0 auto; }
+.hero-cta .btn {
+  padding: .95rem 1.9rem;
+  font-size: 1.02rem;
+}
 
-.hero-photo::after {      /* dashed frame sitting just outside the photo */
+/* Portrait.
+   The photo has the same pale blue-grey backdrop as the About picture, and it gets
+   the same dashed frame and rounded corners, so the two look like a pair. */
+.hero-photo {
+  position: relative;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+/* Dashed frame just outside the photo */
+.hero-photo::after {
   content: "";
-  position: absolute; inset: -12px;
+  position: absolute;
+  inset: -12px;
   border: 1.5px dashed var(--line-dash);
   border-radius: 16px;
   pointer-events: none;
 }
 
 .hero-photo img {
-  position: relative; z-index: 1;
-  width: 440px; max-width: 100%; height: 480px;
-  object-fit: cover; object-position: top center;
+  position: relative;
+  z-index: 1;
+  width: 440px;
+  max-width: 100%;
+  height: 480px;
+  object-fit: cover;
+  object-position: top center;
   border-radius: var(--radius);
   background: var(--wash);
   box-shadow: var(--shadow-lg);
 }
 
+/* Tablet */
 @media (max-width: 900px) {
-  .hero-grid { gap: var(--space-lg); }
-  .hero-photo { width: 100%; max-width: 27.5rem; }
-  .hero-photo img { width: 100%; height: auto; aspect-ratio: 11 / 12; }
+  .hero-grid {
+    gap: var(--space-lg);
+  }
+
+  .hero-photo {
+    width: 100%;
+    max-width: 27.5rem;
+  }
+
+  .hero-photo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 11 / 12;
+  }
 }
 
+/* Phone */
 @media (max-width: 760px) {
-  .hero { min-height: 0; padding: 6.25rem 0 4rem; }
-  .hero-grid { grid-template-columns: 1fr; gap: var(--space-xl); }
-  .hero-photo { max-width: 20rem; }
-  .hero-photo img { width: 100%; height: auto; aspect-ratio: 11 / 12; }
-  .typing { min-height: 2.7em; }   /* two lines reserved so the page doesn't jump while words change */
+  .hero {
+    min-height: 0;
+    padding: 6.25rem 0 4rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  .hero-photo {
+    max-width: 20rem;
+  }
+
+  .hero-photo img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 11 / 12;
+  }
+
+  /* Reserve two lines so the page doesn't jump while the words change */
+  .typing {
+    min-height: 2.7em;
+  }
 }

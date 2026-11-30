@@ -1,35 +1,37 @@
-// Scroll reveal: elements marked with data-reveal fade in once, the first
-// time they scroll into view. The styling lives in css/motion.css; this file
-// only adds the classes.
+// reveal.js
+// Scroll reveal: elements with data-reveal fade in once, the first time they scroll
+// into view. The look of it is in css/motion.css. This file only adds the classes.
 
 (function () {
   const items = document.querySelectorAll("[data-reveal]");
 
-  // After the fade-in has finished we add "done", which switches the element
-  // to its faster hover transition (see motion.css).
-  function markDone(el) {
-    setTimeout(() => el.classList.add("done"), 1000);
+  function showItem(item) {
+    item.classList.add("visible");
+
+    // When the fade-in is finished, add "done". That switches the item to
+    // its faster hover transitions (see motion.css).
+    setTimeout(function () {
+      item.classList.add("done");
+    }, 1000);
   }
 
-  function show(el) {
-    el.classList.add("visible");
-    markDone(el);
-  }
-
-  // Reduced motion, or a browser without IntersectionObserver:
+  // Visitor wants less motion, or the browser is too old for IntersectionObserver:
   // skip the animation and show everything straight away
   if (reduceMotion || !("IntersectionObserver" in window)) {
-    items.forEach(show);
+    items.forEach(showItem);
     return;
   }
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
       if (!entry.isIntersecting) return;
-      show(entry.target);
-      observer.unobserve(entry.target);   // one time only, never re-hides
+
+      showItem(entry.target);
+      observer.unobserve(entry.target);   // only once, so it never hides again
     });
   }, { threshold: 0.1, rootMargin: "0px 0px -5% 0px" });
 
-  items.forEach((el) => observer.observe(el));
+  items.forEach(function (item) {
+    observer.observe(item);
+  });
 })();

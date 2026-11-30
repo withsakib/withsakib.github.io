@@ -1,18 +1,22 @@
-/* ------------------------------------------------------------------
-   Motion: scroll reveals, the hero entrance and hover lifts.
-   Keep this file last so it wins over the section styles.
-------------------------------------------------------------------- */
+/* motion.css
+   Scroll reveals, the hero entrance and the hover lifts.
+   Keep this file last so it wins over the section styles. */
 
-/* Scroll reveal
-   Anything with data-reveal starts slightly low and faded. js/reveal.js adds
-   .visible when it scrolls into view, then .done a moment later. */
+/* ---------- Scroll reveal ----------
+   Anything with data-reveal starts a little lower and faded out.
+   js/reveal.js adds "visible" when it scrolls into view, then "done" a moment later.
+   (The "js" class on <html> is added in index.html, so nothing is hidden if JavaScript is off.) */
 .js [data-reveal] {
   opacity: 0;
   transform: translateY(24px) scale(.98);
   transition: opacity .45s var(--ease), transform .45s var(--ease);
-  transition-delay: calc(var(--i, 0) * 60ms);   /* --i staggers items in a row */
+  transition-delay: calc(var(--i, 0) * 60ms);   /* --i makes items in the same row appear one after another */
 }
-.js [data-reveal].visible { opacity: 1; transform: none; }
+
+.js [data-reveal].visible {
+  opacity: 1;
+  transform: none;
+}
 
 /* Once the reveal has finished, switch to the quicker hover transitions */
 .js [data-reveal].done {
@@ -21,7 +25,29 @@
   transition-delay: 0s;
 }
 
-/* Cards lift a little on hover (only after they've been revealed) */
+/* Delay step (--i) for items that should appear after their neighbours.
+   An item with no rule here uses 0, so it appears first.
+   The four skill cards come in one after another (0, 1, 2, 3). In About and Contact,
+   the block on the right comes in just after the one on the left. */
+.skill-group:nth-child(2) {
+  --i: 1;
+}
+
+.skill-group:nth-child(3) {
+  --i: 2;
+}
+
+.skill-group:nth-child(4) {
+  --i: 3;
+}
+
+.facts,
+.work-slot,
+.form-card {
+  --i: 1;
+}
+
+/* Cards lift a little on hover (only after they have been revealed) */
 .skill-group.done:hover,
 .project-featured.done:hover {
   transform: translateY(-4px);
@@ -29,35 +55,93 @@
   box-shadow: var(--shadow);
 }
 
-/* Hero entrance: each line fades up one after the other */
+/* ---------- Hero entrance ---------- */
+
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(14px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
+
 @keyframes photoIn {
-  from { opacity: 0; transform: translateX(24px) scale(.97); }
-  to   { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateX(24px) scale(.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
-.hero-text > * { animation: fadeUp .7s var(--ease) both; }
-.hero-text > *:nth-child(2) { animation-delay: .08s; }
-.hero-text > *:nth-child(3) { animation-delay: .16s; }
-.hero-text > *:nth-child(4) { animation-delay: .24s; }
-.hero-text > *:nth-child(5) { animation-delay: .32s; }
-.hero-text > *:nth-child(6) { animation-delay: .4s; }
-.hero-photo { animation: photoIn .9s var(--ease) .2s backwards; }
+/* Each line of the hero text fades up one after the other */
+.hero-text > * {
+  animation: fadeUp .7s var(--ease) both;
+}
 
-/* People who ask their device for less motion get none */
+.hero-text > *:nth-child(2) {
+  animation-delay: .08s;
+}
+
+.hero-text > *:nth-child(3) {
+  animation-delay: .16s;
+}
+
+.hero-text > *:nth-child(4) {
+  animation-delay: .24s;
+}
+
+.hero-text > *:nth-child(5) {
+  animation-delay: .32s;
+}
+
+.hero-text > *:nth-child(6) {
+  animation-delay: .4s;
+}
+
+/* "backwards" lets js/interactions.js take over the transform once this animation ends */
+.hero-photo {
+  animation: photoIn .9s var(--ease) .2s backwards;
+}
+
+/* ---------- Reduced motion ----------
+   People who ask their device for less motion get none of the above. */
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
-  .caret { animation: none; }
-  .hero-text > *, .hero-photo { animation: none; }
-  .card-glow::before { display: none; }
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .caret {
+    animation: none;
+  }
+
+  .hero-text > *,
+  .hero-photo {
+    animation: none;
+  }
+
+  .card-glow::before {
+    display: none;
+  }
+
   .skill-group.done:hover,
   .project-featured.done:hover,
   .copy-btn:hover,
   .social-pills a:hover,
-  .btn:hover, .btn:active,
-  .btn-send:hover svg { transform: none; }
+  .btn:hover,
+  .btn:active,
+  .btn-send:hover svg {
+    transform: none;
+  }
 }

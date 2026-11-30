@@ -1,22 +1,24 @@
-/* ------------------------------------------------------------------
-   Footer
-------------------------------------------------------------------- */
+/* footer.css */
 
 footer {
   padding: 1.75rem 0;
-  /* Same band colour as the contact section, so the bottom of the page
-     reads as one piece. */
-  background: var(--band);
+  background: var(--band);   /* same color as the contact section, so the bottom reads as one piece */
   border-top: 1px solid rgba(255, 255, 255, .08);
   color: var(--ink-300);
   font-size: .9rem;
 }
 
 .footer-row {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: .75rem 1.5rem; flex-wrap: wrap;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1.5rem;
+  flex-wrap: wrap;
 }
-footer p { margin: 0; }
+
+footer p {
+  margin: 0;
+}
 
 .to-top {
   color: var(--ink-300);
@@ -25,8 +27,15 @@ footer p { margin: 0; }
   letter-spacing: .08em;
   text-transform: uppercase;
 }
-.to-top:hover { color: var(--gold); }
 
+.to-top:hover {
+  color: var(--gold);
+}
+
+/* Phone: center everything */
 @media (max-width: 760px) {
-  .footer-row { justify-content: center; text-align: center; }
+  .footer-row {
+    justify-content: center;
+    text-align: center;
+  }
 }

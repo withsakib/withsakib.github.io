@@ -1,12 +1,13 @@
-/* ------------------------------------------------------------------
-   Reset and page defaults
-------------------------------------------------------------------- */
+/* reset.css
+   Basic defaults for the whole page. */
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 4.5rem;   /* keeps anchored sections clear of the fixed header */
+  scroll-padding-top: 4.5rem;   /* so anchor links don't end up under the fixed header */
 }
 
 body {
@@ -20,32 +21,62 @@ body {
   overflow-x: hidden;
 }
 
-::selection { background: var(--ink); color: #fff; }
+::selection {
+  background: var(--ink);
+  color: #fff;
+}
 
-img { max-width: 100%; display: block; }
+img {
+  max-width: 100%;
+  display: block;
+}
 
 a {
   color: var(--ink-600);
   text-decoration: none;
   transition: color .2s ease;
 }
-a:hover { color: var(--ink-900); }
 
-p { margin: 0 0 1rem; }
-p:last-child { margin-bottom: 0; }
+a:hover {
+  color: var(--ink-900);
+}
 
-:focus-visible { outline: 2px solid var(--ink-400); outline-offset: 3px; }
+p {
+  margin: 0 0 1rem;
+}
 
-/* Comfortable tap targets for anything clickable */
+p:last-child {
+  margin-bottom: 0;
+}
+
+/* Outline shown when you move around with the keyboard */
+:focus-visible {
+  outline: 2px solid var(--ink-400);
+  outline-offset: 3px;
+}
+
+/* Keep clickable things at least 2rem tall so they are easy to tap */
 button, [role="button"], select, summary,
-input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+input:not([type="checkbox"], [type="radio"]) {
+  min-height: 2rem;
+}
 
-/* "Skip to content" link for keyboard users. Hidden until it gets focus. */
+/* "Skip to content" link for keyboard users. It stays hidden until it gets focus. */
 .skip-link {
-  position: fixed; top: .75rem; left: .75rem; z-index: 100;
-  padding: .6rem 1rem; border-radius: 999px;
-  background: var(--ink); color: #fff; font-size: .9rem;
+  position: fixed;
+  top: .75rem;
+  left: .75rem;
+  z-index: 100;
+  padding: .6rem 1rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: #fff;
+  font-size: .9rem;
   transform: translateY(-200%);
   transition: transform .2s var(--ease);
 }
-.skip-link:focus { transform: none; color: #fff; }
+
+.skip-link:focus {
+  transform: none;
+  color: #fff;
+}

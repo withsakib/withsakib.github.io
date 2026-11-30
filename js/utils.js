@@ -1,5 +1,6 @@
-// Shared helpers. This file loads first, so the other scripts can use these.
+// utils.js
+// This file loads first, so the other scripts can use what is defined here.
 
-// True when the visitor's device is set to "reduce motion".
-// We skip animations for them.
+// true if the visitor's device is set to "reduce motion".
+// When it is true, we skip the animations.
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

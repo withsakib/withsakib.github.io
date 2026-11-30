@@ -1,9 +1,8 @@
-/* ------------------------------------------------------------------
-   Technical skills: four cards, each with a plain list of technologies
-   (logo + name). No levels, no percentages.
-   The last card ("Currently Learning") looks different on purpose:
-   dashed border and a softer background, so it reads as in progress.
-------------------------------------------------------------------- */
+/* skills.css
+   Four cards, each with a plain list of technologies (logo + name).
+   No levels and no percentages.
+   The last card ("Currently Learning") looks different on purpose: dashed border
+   and a see-through background, so it reads as "in progress". */
 
 .skill-groups {
   display: grid;
@@ -13,8 +12,8 @@
   margin-top: var(--head-gap);
 }
 
-/* Each card has two rows (heading, list) that line up with the other cards
-   in the same row, so the first technology always starts at the same height.
+/* Each card has two rows (heading and list). With subgrid they line up with the
+   other cards in the same row, so the first technology always starts at the same height.
    Browsers without subgrid just stack the two parts normally. */
 .skill-group {
   display: grid;
@@ -42,40 +41,58 @@
 }
 
 .skill-list {
-  display: flex; flex-direction: column; gap: .85rem;
-  margin: 0; padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .85rem;
+  margin: 0;
+  padding: 0;
   list-style: none;
 }
+
 .skill-list li {
-  display: flex; align-items: center; gap: .9rem;
+  display: flex;
+  align-items: center;
+  gap: .9rem;
   font-size: 1.05rem;
   font-weight: 500;
   color: var(--ink);
 }
+
 .skill-list img {
   flex: none;
-  width: 28px; height: 28px;
+  width: 28px;
+  height: 28px;
   object-fit: contain;
   transition: transform .3s var(--ease);
 }
-.skill-list li:hover img { transform: scale(1.12); }
 
-/* Currently learning */
+.skill-list li:hover img {
+  transform: scale(1.12);
+}
+
+/* "Currently Learning" card */
 .skill-group-learning {
   background: transparent;
   border: 1.5px dashed var(--line-dash);
 }
+
 .skill-group-learning h3 {
-  display: flex; align-items: center; gap: .55rem;
+  display: flex;
+  align-items: center;
+  gap: .55rem;
   margin-bottom: .35rem;
 }
-.skill-group-learning h3::before {       /* gold dot = work in progress */
+
+/* Gold dot in front of the title = work in progress */
+.skill-group-learning h3::before {
   content: "";
   flex: none;
-  width: 7px; height: 7px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--gold);
 }
+
 .skill-sub {
   margin: 0;
   font-style: italic;
@@ -83,11 +100,21 @@
   color: var(--muted);
 }
 
-/* Tablet: two cards per row. Phone: one per row. */
+/* Tablet: two cards per row */
 @media (max-width: 1000px) {
-  .skill-groups { grid-template-columns: repeat(2, 1fr); }
+  .skill-groups {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
+
+/* Small phone: one card per row */
 @media (max-width: 560px) {
-  .skill-groups { grid-template-columns: 1fr; gap: var(--space-sm) var(--space-md); }
-  .skill-group { padding: 1.4rem; }
+  .skill-groups {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm) var(--space-md);
+  }
+
+  .skill-group {
+    padding: 1.4rem;
+  }
 }

@@ -1,6 +1,5 @@
-/* ------------------------------------------------------------------
-   Buttons
-------------------------------------------------------------------- */
+/* buttons.css
+   The two button styles used across the site. */
 
 .btn {
   display: inline-block;
@@ -15,23 +14,40 @@
   transition: transform .25s var(--ease), background .2s ease,
               border-color .2s ease, box-shadow .25s ease;
 }
-.btn:hover { transform: translateY(-2px); }
-.btn:active { transform: translateY(0) scale(.97); }   /* quick press feedback on click */
 
-.btn:focus-visible { outline-offset: 4px; }
+.btn:hover {
+  transform: translateY(-2px);
+}
 
-/* Solid navy */
-.btn-fill { background: var(--ink-600); color: #fff; }
+/* Small press effect when you click */
+.btn:active {
+  transform: translateY(0) scale(.97);
+}
+
+.btn:focus-visible {
+  outline-offset: 4px;
+}
+
+/* Solid navy button */
+.btn-fill {
+  background: var(--ink-600);
+  color: #fff;
+}
+
 .btn-fill:hover {
   background: var(--ink);
   color: #fff;
-  box-shadow: 0 14px 28px -10px rgba(14, 31, 74, .5);
+  box-shadow: var(--shadow-btn);
 }
 
-/* Outline */
+/* Outline button */
 .btn-line {
   background: transparent;
   border-color: var(--line-dash);
   color: var(--ink);
 }
-.btn-line:hover { border-color: var(--ink-600); color: var(--ink-900); }
+
+.btn-line:hover {
+  border-color: var(--ink-600);
+  color: var(--ink-900);
+}
