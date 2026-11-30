@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://withsakib.github.io/sitemap.xml
