@@ -1,6 +1,6 @@
 // Everything that belongs to the header:
 //  - the scroll progress bar
-//  - background + hide-on-scroll-down behaviour
+//  - background that appears on scroll (header always stays visible)
 //  - the mobile menu button
 //  - highlighting the nav link of the section you're reading
 
@@ -11,7 +11,8 @@
   const menuButton = document.getElementById("menu-btn");
 
   // --- Scroll behaviour ------------------------------------------------
-  let lastScrollY = window.scrollY;
+  // The header stays fixed at the top at all times, so the nav is always
+  // reachable. Scrolling only changes its look (solid background + shadow).
   let waiting = false;
 
   function updateOnScroll() {
@@ -22,15 +23,8 @@
     const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
     progressBar.style.width = (maxScroll > 0 ? (y / maxScroll) * 100 : 0) + "%";
 
-    // Solid background once we've left the very top
+    // Solid background + shadow once we've left the very top
     header.classList.toggle("scrolled", y > 20);
-
-    // Hide when scrolling down, show again when scrolling up (never while the menu is open)
-    const scrollingDown = y > lastScrollY;
-    const menuOpen = nav.classList.contains("open");
-    header.classList.toggle("hidden", y > 160 && scrollingDown && !menuOpen);
-
-    lastScrollY = y;
   }
 
   // requestAnimationFrame keeps this smooth: at most one update per frame

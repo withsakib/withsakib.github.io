@@ -110,31 +110,6 @@
   box-shadow: var(--shadow-lg);
 }
 
-/* Little location pill on the bottom-left of the photo */
-.photo-chip {
-  position: absolute; z-index: 2; left: 1rem; bottom: 1rem;
-  display: inline-flex; align-items: center; gap: .55rem;
-  margin: 0;
-  padding: .4rem .85rem;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: rgba(255, 255, 255, .88);
-  backdrop-filter: blur(6px);
-  font-family: var(--mono);
-  font-size: .72rem;
-  font-weight: 500;
-  letter-spacing: .08em;
-  line-height: 1.2;
-  text-transform: uppercase;
-  color: var(--ink-600);
-}
-.chip-dot {
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 0 3px rgba(233, 184, 92, .28);
-}
-
 @media (max-width: 900px) {
   .hero-grid { gap: var(--space-lg); }
   .hero-photo { width: 100%; max-width: 27.5rem; }
@@ -147,5 +122,4 @@
   .hero-photo { max-width: 20rem; }
   .hero-photo img { width: 100%; height: auto; aspect-ratio: 11 / 12; }
   .typing { min-height: 2.7em; }   /* two lines reserved so the page doesn't jump while words change */
-  .photo-chip { left: .75rem; bottom: .75rem; }
 }

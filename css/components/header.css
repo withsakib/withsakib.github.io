@@ -23,8 +23,8 @@
   background: rgba(255, 255, 255, .92);
   backdrop-filter: blur(10px);
   border-bottom-color: var(--line);
+  box-shadow: 0 10px 30px -12px rgba(14, 31, 74, .25);
 }
-#header.hidden { transform: translateY(-100%); }   /* slides away when scrolling down */
 
 .nav-wrap {
   display: flex; align-items: center; justify-content: space-between;

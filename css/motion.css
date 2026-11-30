@@ -45,7 +45,7 @@
 .hero-text > *:nth-child(4) { animation-delay: .24s; }
 .hero-text > *:nth-child(5) { animation-delay: .32s; }
 .hero-text > *:nth-child(6) { animation-delay: .4s; }
-.hero-photo { animation: photoIn .9s var(--ease) .2s both; }
+.hero-photo { animation: photoIn .9s var(--ease) .2s backwards; }
 
 /* People who ask their device for less motion get none */
 @media (prefers-reduced-motion: reduce) {

@@ -14,6 +14,42 @@
     });
   }
 
+  // --- Hero scroll animation -------------------------------------------
+  // As you scroll away from the hero, the photo drifts down a little
+  // slower than the page (parallax) and the intro text lifts and fades.
+  // Transform + opacity only, so it stays smooth. The entrance animation
+  // in motion.css uses fill "backwards" so it hands the transform over
+  // to this once it finishes.
+  const hero = document.getElementById("home");
+  const heroPhoto = document.querySelector(".hero-photo");
+  const heroText = document.querySelector(".hero-text");
+
+  if (!reduceMotion && hero && heroPhoto && heroText) {
+    let heroWaiting = false;
+
+    function updateHeroOnScroll() {
+      heroWaiting = false;
+      const y = window.scrollY;
+      const heroHeight = hero.offsetHeight;
+
+      if (y > 0 && y < heroHeight) {
+        heroPhoto.style.transform = "translateY(" + (y * 0.12).toFixed(1) + "px)";
+        heroText.style.transform = "translateY(" + (y * -0.08).toFixed(1) + "px)";
+        heroText.style.opacity = Math.max(0, 1 - y / 650).toFixed(2);
+      } else {
+        heroPhoto.style.transform = "";
+        heroText.style.transform = "";
+        heroText.style.opacity = "";
+      }
+    }
+
+    window.addEventListener("scroll", () => {
+      if (heroWaiting) return;
+      heroWaiting = true;
+      requestAnimationFrame(updateHeroOnScroll);
+    }, { passive: true });
+  }
+
   // --- Copy email ------------------------------------------------------
   const copyButton = document.getElementById("copy-email");
   if (!copyButton) return;
