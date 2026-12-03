@@ -40,12 +40,22 @@
 
 /* Logo */
 .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
   font-family: var(--body);
   font-weight: 600;
   font-size: 1.15rem;
   letter-spacing: .12em;
   text-transform: uppercase;
   color: var(--ink);
+}
+
+.logo-img {
+  display: block;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
 }
 
 .logo:hover {
