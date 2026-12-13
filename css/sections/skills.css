@@ -1,0 +1,120 @@
+/* skills.css
+   Four cards, each with a plain list of technologies (logo + name).
+   No levels and no percentages.
+   The last card ("Currently Learning") looks different on purpose: dashed border
+   and a see-through background, so it reads as "in progress". */
+
+.skill-groups {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: stretch;
+  gap: var(--space-md);
+  margin-top: var(--head-gap);
+}
+
+/* Each card has two rows (heading and list). With subgrid they line up with the
+   other cards in the same row, so the first technology always starts at the same height.
+   Browsers without subgrid just stack the two parts normally. */
+.skill-group {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+  padding: 1.6rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.skill-head {
+  padding-bottom: .9rem;
+  border-bottom: 1px dashed var(--line-dash);
+}
+
+/* Category name, styled like the other small labels on the site */
+.skill-group h3 {
+  font-family: var(--mono);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+
+.skill-list {
+  display: flex;
+  flex-direction: column;
+  gap: .85rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.skill-list li {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.skill-list img {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  transition: transform .3s var(--ease);
+}
+
+.skill-list li:hover img {
+  transform: scale(1.12);
+}
+
+/* "Currently Learning" card */
+.skill-group-learning {
+  background: transparent;
+  border: 1.5px dashed var(--line-dash);
+}
+
+.skill-group-learning h3 {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin-bottom: .35rem;
+}
+
+/* Gold dot in front of the title = work in progress */
+.skill-group-learning h3::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.skill-sub {
+  margin: 0;
+  font-style: italic;
+  font-size: .95rem;
+  color: var(--muted);
+}
+
+/* Tablet: two cards per row */
+@media (max-width: 1000px) {
+  .skill-groups {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Small phone: one card per row */
+@media (max-width: 560px) {
+  .skill-groups {
+    grid-template-columns: 1fr;
+    gap: var(--space-sm) var(--space-md);
+  }
+
+  .skill-group {
+    padding: 1.4rem;
+  }
+}

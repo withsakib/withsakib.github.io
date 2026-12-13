@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#eae8e2">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#1e3a6e">
+
   <title>Abdullah Al Sakib | Web Developer</title>
   <meta name="description" content="Abdullah Al Sakib (Abdullah Sakib) is a web developer from Dhaka, Bangladesh. See his portfolio, skills and KeyVEX, an offline-first password manager.">
   <meta name="author" content="Abdullah Al Sakib">
@@ -19,12 +21,15 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
-  <meta property="og:image:alt" content="Abdullah Al Sakib, web developer from Dhaka, Bangladesh">
+  <meta property="og:image:alt" content="Abdullah Al Sakib, aspiring full-stack developer from Dhaka, Bangladesh">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Abdullah Al Sakib | Web Developer">
   <meta name="twitter:description" content="I build web experiences with a focus on clean design, practical functionality, and thoughtful engineering.">
   <meta name="twitter:image" content="https://withsakib.github.io/assets/images/og-card.jpg">
+  <meta name="twitter:image:alt" content="Abdullah Al Sakib, aspiring full-stack developer from Dhaka, Bangladesh">
+
+  <!-- Structured data: tells Google this page is a person, and which profiles are his -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -45,7 +50,7 @@
         "name": "Abdullah Al Sakib | Web Developer",
         "isPartOf": { "@id": "https://withsakib.github.io/#website" },
         "mainEntity": { "@id": "https://withsakib.github.io/#person" },
-        "dateModified": "2026-12-13T00:00:00+06:00"
+        "dateModified": "2026-11-30T00:00:00+06:00"
       },
       {
         "@type": "Person",
@@ -54,15 +59,17 @@
         "alternateName": ["Abdullah Sakib", "Sakib"],
         "url": "https://withsakib.github.io/",
         "mainEntityOfPage": { "@id": "https://withsakib.github.io/#profilepage" },
-        "jobTitle": "Web Developer",
-        "description": "Abdullah Al Sakib is a web developer from Dhaka, Bangladesh.",
+        "image": "https://withsakib.github.io/assets/images/portrait.jpg",
+        "jobTitle": "Aspiring Full-Stack Developer",
+        "description": "Abdullah Al Sakib is an aspiring full-stack developer from Dhaka, Bangladesh.",
         "knowsAbout": ["Web Development", "JavaScript", "HTML", "CSS", "PHP", "Laravel", "Problem Solving", "AI and Automations"],
         "homeLocation": { "@type": "Place", "name": "Dhaka, Bangladesh" },
         "address": { "@type": "PostalAddress", "addressLocality": "Dhaka", "addressCountry": "BD" },
         "sameAs": [
           "https://github.com/abdullahsakiib",
-          "https://www.linkedin.com/in/sakib-dev/",
+          "https://www.linkedin.com/in/abdullah-al-sakib-b61551431",
           "https://www.instagram.com/sakib4suree",
+          "https://www.instagram.com/abdullahsakiib1",
           "https://www.facebook.com/sakib4suree"
         ]
       },
@@ -71,349 +78,324 @@
         "name": "KeyVEX",
         "applicationCategory": "SecurityApplication",
         "operatingSystem": "Web",
+        "description": "An offline-first password manager with a PIN-locked vault and AES-256 encryption.",
         "url": "https://keyvex.netlify.app/",
         "author": { "@id": "https://withsakib.github.io/#person" }
       }
     ]
   }
   </script>
+
+  <!-- Favicon files (also used by Google in search results) -->
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="preload" href="assets/fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/geist-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Fonts: Anton for section titles, Fraunces for text, JetBrains Mono for small labels -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Adds a "js" class to the page when JavaScript is on. The scroll animations in the CSS
+       only hide things when this class is there, so nothing stays hidden without JavaScript.
+       This one line has to stay inline: if it loaded later, the page would flash. -->
   <script>document.documentElement.classList.add("js");</script>
-  <link rel="stylesheet" href="style.css">
+
+  <!-- Styles. Order matters: base first, then components, then each section, motion last -->
+  <link rel="stylesheet" href="css/base/tokens.css">
+  <link rel="stylesheet" href="css/base/reset.css">
+  <link rel="stylesheet" href="css/base/typography.css">
+  <link rel="stylesheet" href="css/base/layout.css">
+  <link rel="stylesheet" href="css/components/buttons.css">
+  <link rel="stylesheet" href="css/components/header.css">
+  <link rel="stylesheet" href="css/components/footer.css">
+  <link rel="stylesheet" href="css/components/card-glow.css">
+  <link rel="stylesheet" href="css/sections/hero.css">
+  <link rel="stylesheet" href="css/sections/about.css">
+  <link rel="stylesheet" href="css/sections/skills.css">
+  <link rel="stylesheet" href="css/sections/projects.css">
+  <link rel="stylesheet" href="css/sections/contact.css">
+  <link rel="stylesheet" href="css/motion.css">
 </head>
 <body>
 
-<!-- ============ Page 1 · Cover ============ -->
-<section class="cover" id="home">
-  <div class="cover-inner">
-    <h1><span class="cover-serif">Abdullah</span><span class="cover-sans">Al Sakib</span></h1>
-    <span class="rule rule-center" aria-hidden="true"></span>
-    <p class="cover-name">Web Developer</p>
-    <p class="cover-role">Responsive Websites&nbsp;|&nbsp;Practical Functionality&nbsp;|&nbsp;Clean Design</p>
+<!-- For keyboard users: jump straight past the menu -->
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- Scroll progress bar (filled by js/header.js) -->
+<div id="progress" aria-hidden="true"></div>
+
+
+<!-- ========== Header ========== -->
+<header id="header">
+  <div class="wrap nav-wrap">
+    <a href="#home" class="logo" aria-label="Sa Kib – Abdullah Al Sakib, home">Sa Kib<span class="logo-dot">.</span></a>
+
+    <nav id="nav" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a class="nav-contact" href="#contact">Contact</a>
+    </nav>
+
+    <!-- Menu button, only visible on phones -->
+    <button id="menu-btn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
   </div>
-  <a class="cover-scroll" href="#contents">Scroll</a>
-</section>
+</header>
 
-<!-- ============ Page 2 · Table of Contents ============ -->
-<section class="page" id="contents">
-  <header class="page-head">
-    <div>
-      <h2>Table of<br>Contents</h2>
-      <span class="rule" aria-hidden="true"></span>
-    </div>
-    <p class="eyebrow"><strong>Abdullah Al Sakib</strong><span>Web Developer</span></p>
-  </header>
 
-  <nav class="toc" aria-label="Contents">
-    <ul>
-      <li><a href="#who-i-am">Who I Am</a><span>3</span></li>
-      <li><a href="#what-i-do">What I Do</a><span>4</span></li>
-      <li><a href="#skills">Skill Snapshot</a><span>5</span></li>
-    </ul>
-    <ul>
-      <li><a href="#process">My Process</a><span>6</span></li>
-      <li><a href="#project-keyvex">Project</a><span>7&ndash;8</span></li>
-      <li><a href="#where-im-going">Where I&rsquo;m Going</a><span>9</span></li>
-    </ul>
-    <ul>
-      <li><a href="#connect">Let&rsquo;s connect</a><span>10</span></li>
-    </ul>
-  </nav>
-</section>
+<main id="main">
 
-<!-- ============ Page 3 · Who I Am ============ -->
-<section class="page page-split" id="who-i-am">
-  <div class="split-text">
-    <header class="page-head">
-      <div>
-        <h2>Who I Am</h2>
-        <span class="rule" aria-hidden="true"></span>
+  <!-- ========== Hero ========== -->
+  <section id="home" class="hero">
+    <div class="wrap hero-grid">
+
+      <div class="hero-text">
+        <p class="hero-eyebrow">Hello, I&rsquo;m</p>
+        <h1><span class="h1-light">Abdullah</span><br><span class="h1-strong">Al Sakib</span></h1>
+
+        <!-- The word after "What I Do" is typed by js/typing.js -->
+        <p class="typing"><span class="typing-static">What I Do&nbsp;</span><span id="typed" class="typed"></span><span class="caret" aria-hidden="true"></span></p>
+
+        <p class="hero-intro">I build web experiences with a focus on clean design, practical functionality, and thoughtful engineering.</p>
+
+        <div class="hero-cta">
+          <a class="btn btn-fill" href="#projects">View projects</a>
+          <a class="btn btn-line" href="#contact">Contact me</a>
+        </div>
       </div>
-    </header>
-    <div class="split-body">
-      <p class="lead">I&rsquo;m Abdullah Al Sakib, a web developer based in Dhaka, Bangladesh. I focus on building responsive, user-friendly web applications with clean interfaces and practical functionality.</p>
-      <p>I enjoy turning ideas into working products, exploring how technologies work under the hood, and solving problems through development. Currently, I&rsquo;m expanding my knowledge across frontend and backend development, with a strong interest in building reliable, complete web applications.</p>
-    </div>
-  </div>
-  <figure class="split-photo split-character">
-    <img src="assets/images/about-working.webp" alt="Animated character of a developer typing on a laptop" width="640" height="640" loading="lazy">
-    <p class="eyebrow eyebrow-photo"><strong>Abdullah Al Sakib</strong><span>Web Developer</span></p>
-    <span class="page-num">3</span>
-  </figure>
-</section>
 
-<!-- ============ Page 4 · What I Do ============ -->
-<section class="page" id="what-i-do">
-  <header class="page-head">
-    <div>
-      <h2>What I Do</h2>
-      <span class="rule" aria-hidden="true"></span>
-    </div>
-    <p class="eyebrow"><strong>Abdullah Al Sakib</strong><span>Web Developer</span></p>
-  </header>
-
-  <div class="services">
-    <p class="services-intro">I build web experiences with a focus on clean design, practical functionality, and thoughtful engineering &mdash; from the first layout to the final detail, keeping every page responsive, fast and easy to use on any device.</p>
-    <ul class="tiles">
-      <li>Responsive Web Development</li>
-      <li>Frontend Development</li>
-      <li>UI &amp; Styling</li>
-      <li>Web Applications</li>
-      <li>Problem Solving</li>
-      <li>AI &amp; Automations</li>
-    </ul>
-  </div>
-  <span class="page-num page-num-left">4</span>
-</section>
-
-<!-- ============ Page 5 · Skills Snapshot ============ -->
-<section class="page" id="skills">
-  <header class="page-head">
-    <div>
-      <h2>Skills<br>Snapshot</h2>
-      <span class="rule" aria-hidden="true"></span>
-    </div>
-    <p class="eyebrow"><strong>Abdullah Al Sakib</strong><span>Web Developer</span></p>
-  </header>
-
-  <div class="snapshot">
-    <article>
-      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 14-9 10 9 10M32 14l9 10-9 10M27 9l-6 30"/></svg>
-      <h3>Frontend Foundations</h3>
-      <p>HTML, CSS and JavaScript &mdash; semantic structure, modern layouts and interactive pages.</p>
-    </article>
-    <article>
-      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="8" width="36" height="32" rx="2"/><path d="M6 17h36M14 12.5h.01M19 12.5h.01M13 33l7-7 5 5 9-9"/></svg>
-      <h3>UI &amp; Styling</h3>
-      <p>Bootstrap and Tailwind CSS for clean, responsive interfaces that work on every screen.</p>
-    </article>
-    <article>
-      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="15" cy="10" r="4"/><circle cx="15" cy="38" r="4"/><circle cx="36" cy="14" r="4"/><path d="M15 14v20M36 18c0 10-12 8-17 13"/></svg>
-      <h3>Development Tools</h3>
-      <p>Git and GitHub for version control, collaboration and publishing my work.</p>
-    </article>
-    <article>
-      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h24a4 4 0 0 1 4 4v32H14a4 4 0 0 1-4-4V6Z"/><path d="M10 38a4 4 0 0 1 4-4h24M18 15h12M18 22h8"/></svg>
-      <h3>Currently Learning</h3>
-      <p>PHP and Laravel &mdash; moving into backend development, step by step.</p>
-    </article>
-    <article>
-      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="24" cy="11" rx="15" ry="5"/><path d="M9 11v26c0 2.8 6.7 5 15 5s15-2.2 15-5V11M9 24c0 2.8 6.7 5 15 5s15-2.2 15-5"/></svg>
-      <h3>Tools Used</h3>
-      <p>Git, GitHub, Netlify and Vercel &mdash; from writing code to putting a site live.</p>
-    </article>
-  </div>
-  <span class="page-num">5</span>
-</section>
-
-<!-- ============ Page 6 · My Process ============ -->
-<section class="page" id="process">
-  <header class="page-head">
-    <div>
-      <h2>My Process</h2>
-      <span class="rule" aria-hidden="true"></span>
-    </div>
-    <p class="eyebrow"><strong>Abdullah Al Sakib</strong><span>Web Developer</span></p>
-  </header>
-
-  <ol class="timeline">
-    <li class="step step-up">
-      <div class="step-text"><h3>Discovery</h3><p>Goals, audience<br>and requirements</p></div>
-      <span class="step-dot">1</span>
-    </li>
-    <li class="step step-down">
-      <span class="step-dot">2</span>
-      <div class="step-text"><h3>Research</h3><p>References, ideas<br>and the right approach</p></div>
-    </li>
-    <li class="step step-up">
-      <div class="step-text"><h3>Planning</h3><p>Structure, sections<br>and content plan</p></div>
-      <span class="step-dot">3</span>
-    </li>
-    <li class="step step-down">
-      <span class="step-dot">4</span>
-      <div class="step-text"><h3>Development</h3><p>Design in code,<br>responsive on every device</p></div>
-    </li>
-    <li class="step step-up">
-      <div class="step-text"><h3>Refine</h3><p>Test, review<br>and polish the details</p></div>
-      <span class="step-dot">5</span>
-    </li>
-  </ol>
-  <span class="page-num">6</span>
-</section>
-
-<!-- ============ Page 7 · Project: KeyVEX ============ -->
-<section class="page" id="project-keyvex">
-  <header class="page-head">
-    <div>
-      <h2>Project</h2>
-      <span class="rule" aria-hidden="true"></span>
-    </div>
-    <p class="eyebrow"><strong>Abdullah Al Sakib</strong><span>Web Developer</span></p>
-  </header>
-
-  <p class="project-subtitle">KeyVEX &mdash; Offline-First Password Manager</p>
-
-  <div class="case-grid">
-    <div class="case-cell">
-      <h3>Type</h3>
-      <p>Personal project, built and released by me.</p>
-    </div>
-    <div class="case-cell">
-      <h3>Role</h3>
-      <p>Designed and developed the whole application &mdash; a PIN-locked vault with AES-256 encryption, built with HTML, CSS, JavaScript and Firebase.</p>
-    </div>
-    <div class="case-cell">
-      <h3>Goal</h3>
-      <p>Keep passwords safe and reachable anywhere, even with no internet connection.</p>
-    </div>
-    <div class="case-cell">
-      <h3>Outcome</h3>
-      <p>Live and working: the vault opens offline and syncs when you&rsquo;re back online. <a class="text-link" href="https://keyvex.netlify.app/" target="_blank" rel="noopener noreferrer">Live site</a> &middot; <a class="text-link" href="https://github.com/abdullahsakiib/keyVEX" target="_blank" rel="noopener noreferrer">GitHub</a></p>
-    </div>
-  </div>
-  <span class="page-num">7</span>
-</section>
-
-<!-- ============ Page 8 · Project: Labu ============ -->
-<section class="page" id="project-labu">
-  <header class="page-head">
-    <div>
-      <h2>Project</h2>
-      <span class="rule" aria-hidden="true"></span>
-    </div>
-    <p class="eyebrow"><strong>Abdullah Al Sakib</strong><span>Web Developer</span></p>
-  </header>
-
-  <p class="project-subtitle">Labu Shoes &amp; Fashion Gallery &mdash; Shop Website</p>
-
-  <div class="case-split">
-    <div class="case-stack">
-      <div class="case-cell">
-        <h3>Client</h3>
-        <p>Labu Shoes &amp; Fashion Gallery, a local shoe shop.</p>
+      <div class="hero-photo">
+        <img src="assets/images/portrait.jpg" srcset="assets/images/portrait-440.webp 440w, assets/images/portrait-880.webp 880w" sizes="(max-width: 900px) 90vw, 440px" alt="Portrait of Abdullah Al Sakib" width="440" height="480" fetchpriority="high">
       </div>
-      <div class="case-cell">
-        <h3>Goal</h3>
-        <p>Show the shop&rsquo;s products by category online, in a way the owner can manage from a phone.</p>
-      </div>
-      <div class="case-cell">
-        <h3>Role</h3>
-        <p>Gallery design and development, with orders taken through Facebook and WhatsApp inbox.</p>
+
+    </div>
+  </section>
+
+
+  <!-- ========== About ========== -->
+  <section id="about" class="section section-about">
+    <div class="wrap">
+      <div class="about-grid">
+
+        <p class="kicker about-kicker" data-reveal>About Me</p>
+
+        <!-- Left column: the text, then the quick facts -->
+        <div class="about-copy">
+          <div class="about-main" data-reveal>
+            <h2>Who I Am</h2>
+            <p>I&rsquo;m Abdullah Al Sakib, a web developer based in Dhaka, Bangladesh. I focus on building responsive, user-friendly web applications with clean interfaces and practical functionality.</p>
+            <p>I enjoy turning ideas into working products, exploring how technologies work under the hood, and solving problems through development.</p>
+            <p>Currently, I&rsquo;m expanding my knowledge across frontend and backend development, with a strong interest in building reliable, complete web applications.</p>
+          </div>
+
+          <ul class="facts" data-reveal>
+            <li><span>From</span>Dhaka, Bangladesh</li>
+          </ul>
+        </div>
+
+        <!-- Right column: the typing illustration -->
+        <div class="work-slot" data-reveal>
+          <img src="assets/images/about-working.webp" alt="Animated illustration of a developer typing on a laptop" width="640" height="640" loading="lazy" decoding="async">
+        </div>
+
       </div>
     </div>
-    <div class="case-outcome">
-      <h3>Outcome</h3>
-      <div class="outcome-grid">
-        <article>
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="15" height="15"/><rect x="26" y="7" width="15" height="15"/><rect x="7" y="26" width="15" height="15"/><rect x="26" y="26" width="15" height="15"/></svg>
-          <p>Products organised by category, easy to browse</p>
+  </section>
+
+
+  <!-- ========== Technical Skills ========== -->
+  <section id="skills" class="section section-alt">
+    <div class="wrap">
+
+      <div data-reveal>
+        <p class="kicker">Technical Skills</p>
+        <h2>Technologies I work with</h2>
+      </div>
+
+      <div class="skill-groups">
+
+        <article class="skill-group card-glow" data-reveal>
+          <header class="skill-head"><h3>Frontend Foundations</h3></header>
+          <ul class="skill-list">
+            <li><img src="assets/icons/html5.svg" alt="" width="28" height="28" loading="lazy"><span>HTML</span></li>
+            <li><img src="assets/icons/css3.svg" alt="" width="28" height="28" loading="lazy"><span>CSS</span></li>
+            <li><img src="assets/icons/javascript.svg" alt="" width="28" height="28" loading="lazy"><span>JavaScript</span></li>
+          </ul>
         </article>
-        <article>
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="15" y="5" width="18" height="38" rx="3"/><path d="M21 37h6"/></svg>
-          <p>Admin that works fully from a phone</p>
+
+        <article class="skill-group card-glow" data-reveal>
+          <header class="skill-head"><h3>UI &amp; Styling</h3></header>
+          <ul class="skill-list">
+            <li><img src="assets/icons/bootstrap.svg" alt="" width="28" height="28" loading="lazy"><span>Bootstrap</span></li>
+            <li><img src="assets/icons/tailwindcss.svg" alt="" width="28" height="28" loading="lazy"><span>Tailwind CSS</span></li>
+          </ul>
         </article>
-        <article>
-          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10h32v22H24l-9 8v-8H8V10Z"/><path d="M15 18h18M15 24h11"/></svg>
-          <p>Orders through Facebook and WhatsApp inbox</p>
+
+        <article class="skill-group card-glow" data-reveal>
+          <header class="skill-head"><h3>Development Tools</h3></header>
+          <ul class="skill-list">
+            <li><img src="assets/icons/git.svg" alt="" width="28" height="28" loading="lazy"><span>Git</span></li>
+            <li><img src="assets/icons/github-dark.svg" alt="" width="28" height="28" loading="lazy"><span>GitHub</span></li>
+          </ul>
         </article>
-      </div>
-    </div>
-  </div>
-  <span class="page-num">8</span>
-</section>
 
-<!-- ============ Page 9 · Where I'm Going ============ -->
-<section class="page page-split page-split-mirror" id="where-im-going">
-  <div class="split-scene">
-    <div class="photo-heading">
-      <h2>Where I&rsquo;m<br>Going</h2>
-      <span class="rule" aria-hidden="true"></span>
-    </div>
-    <div class="editor" aria-hidden="true">
-      <div class="editor-bar"><i></i><i></i><i></i><span>sakib &mdash; building the web</span></div>
-      <div class="editor-body">
-        <p class="code-line"><span class="tok-k">const</span> sakib = {</p>
-        <p class="code-line indent">role: <span class="tok-s">"Web Developer"</span>,</p>
-        <p class="code-line indent">stack: [<span class="tok-s">"HTML"</span>, <span class="tok-s">"CSS"</span>, <span class="tok-s">"JavaScript"</span>],</p>
-        <p class="code-line indent">learning: [<span class="tok-s">"PHP"</span>, <span class="tok-s">"Laravel"</span>],</p>
-        <p class="code-line indent">goal: <span class="tok-s">"build complete products"</span></p>
-        <p class="code-line">};</p>
-        <p class="code-line"><span class="tok-k">while</span> (alive) { learn(); build(); <span class="caret"></span> }</p>
-      </div>
-      <span class="chip chip-1">HTML</span>
-      <span class="chip chip-2">JavaScript</span>
-      <span class="chip chip-3">Laravel</span>
-    </div>
-  </div>
-  <div class="split-text">
-    <p class="eyebrow eyebrow-end"><strong>Abdullah Al Sakib</strong><span>Web Developer</span></p>
-    <ul class="going-list">
-      <li>Expanding into backend development with PHP &amp; Laravel</li>
-      <li>Building AI-powered applications and personal automations</li>
-      <li>Growing from frontend foundations to complete web applications</li>
-      <li>Long-term goal: become a developer who builds reliable, complete products</li>
-    </ul>
-  </div>
-  <span class="page-num">9</span>
-</section>
+        <!-- This card looks different on purpose (dashed border), because it is still in progress -->
+        <article class="skill-group skill-group-learning card-glow" data-reveal>
+          <header class="skill-head">
+            <h3>Currently Learning</h3>
+            <p class="skill-sub">Backend Development</p>
+          </header>
+          <ul class="skill-list">
+            <li><img src="assets/icons/php.svg" alt="" width="28" height="28" loading="lazy"><span>PHP</span></li>
+            <li><img src="assets/icons/laravel.svg" alt="" width="28" height="28" loading="lazy"><span>Laravel</span></li>
+          </ul>
+        </article>
 
-<!-- ============ Page 10 · Let's connect ============ -->
-<section class="page page-connect" id="connect">
-  <header class="page-head">
-    <div>
-      <h2>Let&rsquo;s connect</h2>
-      <span class="rule" aria-hidden="true"></span>
+      </div>
     </div>
-    <p class="eyebrow"><strong>Abdullah Al Sakib</strong><span>Web Developer</span></p>
-  </header>
+  </section>
 
-  <div class="connect-grid">
-    <div class="connect-blocks">
-      <div>
-        <h3>Email</h3>
-        <p><a class="text-link" href="mailto:abdullahsakiib@gmail.com?subject=Portfolio%20inquiry">abdullahsakiib@gmail.com</a></p>
-      </div>
-      <div>
-        <h3>Website</h3>
-        <p><a class="text-link" href="https://withsakib.github.io/">withsakib.github.io</a></p>
-      </div>
-      <div>
-        <h3>Social Media Handle</h3>
-        <p><a class="text-link" href="https://www.instagram.com/sakib4suree" target="_blank" rel="me noopener noreferrer">@sakib4suree</a></p>
-      </div>
-      <div>
-        <h3>LinkedIn</h3>
-        <p><a class="text-link" href="https://www.linkedin.com/in/sakib-dev/" target="_blank" rel="me noopener noreferrer">linkedin.com/in/sakib-dev</a></p>
-      </div>
-    </div>
-    <div class="connect-scene" aria-hidden="true">
-      <div class="bubble bubble-in">Hi Sakib, I have a project in mind.</div>
-      <div class="bubble bubble-out">Great &mdash; tell me about it.</div>
-      <div class="bubble bubble-in bubble-typing"><i></i><i></i><i></i></div>
-      <p class="scene-note">Usually replies within 24&ndash;48 hours</p>
-    </div>
-  </div>
-  <span class="page-num">10</span>
-</section>
 
-<!-- ============ Page 11 · Closing ============ -->
-<section class="cover">
-  <div class="cover-inner">
-    <p class="closing-title"><span class="cover-serif">The</span><span class="cover-sans">End</span></p>
-    <span class="rule rule-center" aria-hidden="true"></span>
-    <p class="cover-name">Abdullah Al Sakib</p>
-    <p class="cover-role">Web Developer&nbsp;|&nbsp;Dhaka, Bangladesh</p>
-  </div>
-  <footer class="closing-footer">
+  <!-- ========== Projects ========== -->
+  <section id="projects" class="section">
+    <div class="wrap">
+
+      <div data-reveal>
+        <p class="kicker">Projects</p>
+        <h2>What I&rsquo;ve built</h2>
+      </div>
+
+      <article class="project-featured card-glow" data-reveal>
+
+        <!-- Left: what the project is -->
+        <div class="project-info">
+          <p class="project-tag">Featured project</p>
+          <h3>KeyVEX</h3>
+          <p class="project-summary">An offline-first password manager.</p>
+
+          <p class="project-tag">Key features</p>
+          <ul class="project-features">
+            <li>PIN-locked vault</li>
+            <li>AES-256 encryption</li>
+            <li>Works with no connection</li>
+            <li>Syncs when you&rsquo;re back online</li>
+          </ul>
+        </div>
+
+        <!-- Right: tech used and links -->
+        <div class="project-side">
+          <div>
+            <p class="project-tag">Built with</p>
+            <ul class="chips">
+              <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Firebase</li>
+            </ul>
+          </div>
+          <div>
+            <p class="project-tag">Links</p>
+            <div class="project-links">
+              <a class="btn btn-fill" href="https://keyvex.netlify.app/" target="_blank" rel="noopener noreferrer">Live site &rarr;</a>
+              <a class="btn btn-line" href="https://github.com/abdullahsakiib/keyVEX" target="_blank" rel="noopener noreferrer">GitHub &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+      </article>
+    </div>
+  </section>
+
+
+  <!-- ========== Contact ========== -->
+  <section id="contact" class="section section-dark">
+    <div class="wrap">
+
+      <div data-reveal>
+        <p class="kicker">Contact</p>
+        <h2>Let&rsquo;s Connect</h2>
+        <p class="section-sub">Have a project in mind, or just want to say hello? Send me a message and I&rsquo;ll get back to you.</p>
+      </div>
+
+      <div class="contact-grid">
+
+        <!-- Left: ways to reach me directly -->
+        <div class="contact-info" data-reveal>
+          <p class="status"><span class="status-dot" aria-hidden="true"></span>Dhaka, Bangladesh &middot; UTC+6</p>
+
+          <p class="fact-label">Email</p>
+          <div class="email-row">
+            <a class="email-link" href="mailto:abdullahsakiib@gmail.com">abdullahsakiib@gmail.com</a>
+
+            <!-- Copies the email address (see js/interactions.js). The two icons swap after copying -->
+            <button class="copy-btn" type="button" id="copy-email" data-tip="Copy email" aria-label="Copy email address">
+              <svg class="icon-copy" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15"/></svg>
+              <svg class="icon-check" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            </button>
+          </div>
+
+          <p class="fact-label">Find me online</p>
+          <!-- To add another link, copy one <li> and change the link, icon and name -->
+          <ul class="social-pills">
+            <li><a href="https://github.com/abdullahsakiib" target="_blank" rel="me noopener noreferrer"><span class="pill-icon"><img src="assets/icons/github.svg" alt="" width="18" height="18"></span>GitHub</a></li>
+            <li><a href="https://www.instagram.com/sakib4suree" target="_blank" rel="me noopener noreferrer"><span class="pill-icon"><img src="assets/icons/instagram.svg" alt="" width="18" height="18"></span>Instagram</a></li>
+            <li><a href="https://www.facebook.com/sakib4suree" target="_blank" rel="me noopener noreferrer"><span class="pill-icon"><img src="assets/icons/facebook.svg" alt="" width="18" height="18"></span>Facebook</a></li>
+          </ul>
+        </div>
+
+        <!-- Right: message form. It opens the visitor's mail app (see js/contact-form.js) -->
+        <form id="contact-form" class="form-card" data-reveal>
+          <div class="form-row">
+            <div class="field">
+              <label for="f-name">Your name</label>
+              <input id="f-name" name="name" type="text" placeholder="Your name" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="f-email">Your email</label>
+              <input id="f-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f-message">Message</label>
+            <textarea id="f-message" name="message" rows="6" placeholder="Write your message here..." required></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-fill btn-send" type="submit">
+              Send message
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <!-- Small message next to the button, filled in by js/contact-form.js -->
+            <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
+          </div>
+
+          <p class="form-help">This opens your email app with the message ready to send. If nothing opens, write to me directly at abdullahsakiib@gmail.com.</p>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+<!-- ========== Footer ========== -->
+<footer>
+  <div class="wrap footer-row">
     <p>&copy; 2026 Abdullah Al Sakib. Build, Grow, Serve.</p>
-    <a href="#home">Back to top</a>
-  </footer>
-</section>
+    <a class="to-top" href="#home">Back to top &uarr;</a>
+  </div>
+</footer>
 
-<script src="main.js"></script>
+
+<!-- Scripts. Each file does one job. utils.js must come first because the others use it -->
+<script src="js/utils.js"></script>
+<script src="js/typing.js"></script>
+<script src="js/reveal.js"></script>
+<script src="js/header.js"></script>
+<script src="js/interactions.js"></script>
+<script src="js/contact-form.js"></script>
 </body>
 </html>
