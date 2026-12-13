@@ -9,6 +9,7 @@
   if (reduceMotion) return;
 
   const items = Array.prototype.slice.call(document.querySelectorAll("[data-scroll3d]"));
+  const heroPhoto = document.querySelector(".hero-photo-cut");
 
   function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
 
@@ -22,6 +23,11 @@
   function update() {
     queued = false;
     const vh = window.innerHeight;
+    // Hero portrait drifts slower than the page (parallax) while scrolling away
+    if (heroPhoto && window.scrollY < vh) {
+      heroPhoto.style.translate = "0 " + (window.scrollY * 0.14).toFixed(1) + "px";
+    }
+
     items.forEach(function (el) {
       const box = el.getBoundingClientRect();
       if (box.bottom < -300 || box.top > vh + 300) return;   // far away: skip

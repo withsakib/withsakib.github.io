@@ -231,3 +231,9 @@
   object-position: bottom center;
   filter: drop-shadow(0 18px 24px rgba(14, 31, 74, .28));
 }
+
+/* Fade the portrait's bottom edge out instead of a hard horizontal cut line */
+.hero-photo-cut img {
+  -webkit-mask-image: linear-gradient(to bottom, #000 80%, transparent 98%);
+  mask-image: linear-gradient(to bottom, #000 80%, transparent 98%);
+}
