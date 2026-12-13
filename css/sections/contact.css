@@ -377,3 +377,8 @@
 @media (prefers-reduced-motion: reduce) {
   .me-env, .me-plane { animation: none; }
 }
+
+/* Left column stretches to the form's height; the mail art sits at the
+   bottom so both sides line up evenly. */
+.contact-grid { align-items: stretch; }
+.mail-art { margin-top: auto; padding-top: 2rem; }
