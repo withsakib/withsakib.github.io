@@ -145,3 +145,53 @@
     transform: none;
   }
 }
+
+/* ---------- 3D scroll ----------
+   js/scroll3d.js sets --st on each [data-scroll3d] element: 0 in the middle of the
+   screen, +1 coming in from the bottom, -1 leaving at the top. The element leans
+   back as it arrives, stands straight in the middle, then tips away as it leaves.
+   "rotate" and "scale" are separate properties, so this never fights with the
+   reveal (transform) or the mouse tilt (also transform). */
+.wrap, .about-grid, .about-copy, .skill-groups, .contact-grid {
+  perspective: 1400px;
+}
+
+[data-scroll3d] {
+  rotate: 1 0 0 calc(var(--st, 0) * 14deg);
+  scale: calc(1 - var(--st, 0) * var(--st, 0) * .04);
+  transform-origin: 50% 60%;
+}
+
+/* Skill cards swing in from alternating sides instead */
+.skill-group[data-scroll3d]:nth-child(odd)  { rotate: 0 1 0 calc(var(--st, 0) * 20deg); }
+.skill-group[data-scroll3d]:nth-child(even) { rotate: 0 1 0 calc(var(--st, 0) * -20deg); }
+
+@media (max-width: 900px) {
+  [data-scroll3d],
+  .skill-group[data-scroll3d]:nth-child(n) {
+    rotate: 1 0 0 calc(var(--st, 0) * 9deg);
+  }
+}
+
+/* ---------- Mouse tilt ----------
+   js/tilt.js sets --rx and --ry (degrees) while the mouse moves over the card. */
+[data-tilt] {
+  transform: perspective(900px) rotateX(calc(var(--rx, 0) * 1deg)) rotateY(calc(var(--ry, 0) * 1deg));
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Tilt cards follow the mouse closely, so keep their transform transition short.
+   This replaces the hover lift for them (the lean is the hover effect now). */
+.js [data-tilt].done {
+  transition: transform .15s ease-out, border-color .25s ease, box-shadow .3s ease;
+}
+.skill-group.done[data-tilt]:hover,
+.project-featured.done[data-tilt]:hover {
+  transform: perspective(900px) rotateX(calc(var(--rx, 0) * 1deg)) rotateY(calc(var(--ry, 0) * 1deg)) translateY(-4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-scroll3d] { rotate: none; scale: none; }
+  [data-tilt] { transform: none; }
+}

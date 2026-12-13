@@ -67,7 +67,7 @@
         "address": { "@type": "PostalAddress", "addressLocality": "Dhaka", "addressCountry": "BD" },
         "sameAs": [
           "https://github.com/abdullahsakiib",
-          "https://www.linkedin.com/in/abdullah-al-sakib-b61551431",
+          "https://www.linkedin.com/in/sakib-dev/",
           "https://www.instagram.com/sakib4suree",
           "https://www.instagram.com/abdullahsakiib1",
           "https://www.facebook.com/sakib4suree"
@@ -168,8 +168,8 @@
         </div>
       </div>
 
-      <div class="hero-photo">
-        <img src="assets/images/portrait.jpg" srcset="assets/images/portrait-440.webp 440w, assets/images/portrait-880.webp 880w" sizes="(max-width: 900px) 90vw, 440px" alt="Portrait of Abdullah Al Sakib" width="440" height="480" fetchpriority="high">
+      <div class="hero-photo hero-photo-cut" data-tilt>
+        <img src="assets/images/portrait-cutout-560.webp" srcset="assets/images/portrait-cutout-560.webp 560w, assets/images/portrait-cutout-1040.webp 1040w" sizes="(max-width: 900px) 90vw, 440px" alt="Portrait of Abdullah Al Sakib" width="440" height="480" fetchpriority="high">
       </div>
 
     </div>
@@ -185,20 +185,20 @@
 
         <!-- Left column: the text, then the quick facts -->
         <div class="about-copy">
-          <div class="about-main" data-reveal>
+          <div class="about-main" data-reveal data-scroll3d>
             <h2>Who I Am</h2>
             <p>I&rsquo;m Abdullah Al Sakib, a web developer based in Dhaka, Bangladesh. I focus on building responsive, user-friendly web applications with clean interfaces and practical functionality.</p>
             <p>I enjoy turning ideas into working products, exploring how technologies work under the hood, and solving problems through development.</p>
             <p>Currently, I&rsquo;m expanding my knowledge across frontend and backend development, with a strong interest in building reliable, complete web applications.</p>
           </div>
 
-          <ul class="facts" data-reveal>
+          <ul class="facts" data-reveal data-scroll3d>
             <li><span>From</span>Dhaka, Bangladesh</li>
           </ul>
         </div>
 
         <!-- Right column: the typing illustration -->
-        <div class="work-slot" data-reveal>
+        <div class="work-slot" data-reveal data-scroll3d>
           <img src="assets/images/about-working.webp" alt="Animated illustration of a developer typing on a laptop" width="640" height="640" loading="lazy" decoding="async">
         </div>
 
@@ -211,14 +211,14 @@
   <section id="skills" class="section section-alt">
     <div class="wrap">
 
-      <div data-reveal>
+      <div data-reveal data-scroll3d>
         <p class="kicker">Technical Skills</p>
         <h2>Technologies I work with</h2>
       </div>
 
       <div class="skill-groups">
 
-        <article class="skill-group card-glow" data-reveal>
+        <article class="skill-group card-glow" data-reveal data-scroll3d data-tilt>
           <header class="skill-head"><h3>Frontend Foundations</h3></header>
           <ul class="skill-list">
             <li><img src="assets/icons/html5.svg" alt="" width="28" height="28" loading="lazy"><span>HTML</span></li>
@@ -227,7 +227,7 @@
           </ul>
         </article>
 
-        <article class="skill-group card-glow" data-reveal>
+        <article class="skill-group card-glow" data-reveal data-scroll3d data-tilt>
           <header class="skill-head"><h3>UI &amp; Styling</h3></header>
           <ul class="skill-list">
             <li><img src="assets/icons/bootstrap.svg" alt="" width="28" height="28" loading="lazy"><span>Bootstrap</span></li>
@@ -235,7 +235,7 @@
           </ul>
         </article>
 
-        <article class="skill-group card-glow" data-reveal>
+        <article class="skill-group card-glow" data-reveal data-scroll3d data-tilt>
           <header class="skill-head"><h3>Development Tools</h3></header>
           <ul class="skill-list">
             <li><img src="assets/icons/git.svg" alt="" width="28" height="28" loading="lazy"><span>Git</span></li>
@@ -244,7 +244,7 @@
         </article>
 
         <!-- This card looks different on purpose (dashed border), because it is still in progress -->
-        <article class="skill-group skill-group-learning card-glow" data-reveal>
+        <article class="skill-group skill-group-learning card-glow" data-reveal data-scroll3d data-tilt>
           <header class="skill-head">
             <h3>Currently Learning</h3>
             <p class="skill-sub">Backend Development</p>
@@ -264,12 +264,12 @@
   <section id="projects" class="section">
     <div class="wrap">
 
-      <div data-reveal>
+      <div data-reveal data-scroll3d>
         <p class="kicker">Projects</p>
         <h2>What I&rsquo;ve built</h2>
       </div>
 
-      <article class="project-featured card-glow" data-reveal>
+      <article class="project-featured card-glow" data-reveal data-scroll3d data-tilt>
 
         <!-- Left: what the project is -->
         <div class="project-info">
@@ -312,7 +312,7 @@
   <section id="contact" class="section section-dark">
     <div class="wrap">
 
-      <div data-reveal>
+      <div data-reveal data-scroll3d>
         <p class="kicker">Contact</p>
         <h2>Let&rsquo;s Connect</h2>
         <p class="section-sub">Have a project in mind, or just want to say hello? Send me a message and I&rsquo;ll get back to you.</p>
@@ -321,7 +321,7 @@
       <div class="contact-grid">
 
         <!-- Left: ways to reach me directly -->
-        <div class="contact-info" data-reveal>
+        <div class="contact-info" data-reveal data-scroll3d>
           <p class="status"><span class="status-dot" aria-hidden="true"></span>Dhaka, Bangladesh &middot; UTC+6</p>
 
           <p class="fact-label">Email</p>
@@ -341,11 +341,42 @@
             <li><a href="https://github.com/abdullahsakiib" target="_blank" rel="me noopener noreferrer"><span class="pill-icon"><img src="assets/icons/github.svg" alt="" width="18" height="18"></span>GitHub</a></li>
             <li><a href="https://www.instagram.com/sakib4suree" target="_blank" rel="me noopener noreferrer"><span class="pill-icon"><img src="assets/icons/instagram.svg" alt="" width="18" height="18"></span>Instagram</a></li>
             <li><a href="https://www.facebook.com/sakib4suree" target="_blank" rel="me noopener noreferrer"><span class="pill-icon"><img src="assets/icons/facebook.svg" alt="" width="18" height="18"></span>Facebook</a></li>
+            <li><a href="https://www.linkedin.com/in/sakib-dev/" target="_blank" rel="me noopener noreferrer"><span class="pill-icon"><img src="assets/icons/linkedin.svg" alt="" width="18" height="18"></span>LinkedIn</a></li>
           </ul>
+
+          <!-- 3D envelope and paper plane -->
+          <div class="mail-art" aria-hidden="true">
+            <svg viewBox="0 0 320 200">
+              <defs>
+                <linearGradient id="mebody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b4c8f"/><stop offset="1" stop-color="#1e3a6e"/></linearGradient>
+                <linearGradient id="meflap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a6db3"/><stop offset="1" stop-color="#2b4c8f"/></linearGradient>
+                <linearGradient id="mepaper" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e8eef7"/></linearGradient>
+                <linearGradient id="megold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0c678"/><stop offset="1" stop-color="#e9b85c"/></linearGradient>
+              </defs>
+              <ellipse cx="130" cy="182" rx="92" ry="9" fill="#0e1f4a" opacity=".35"/>
+              <g class="me-env">
+                <rect x="48" y="66" width="164" height="108" rx="12" fill="#4a6db3" opacity=".4" transform="translate(8 8)"/>
+                <rect x="58" y="34" width="144" height="110" rx="8" fill="url(#mepaper)" transform="rotate(-4 130 90)"/>
+                <rect x="74" y="52" width="70" height="7" rx="3.5" fill="#e9b85c" opacity=".85" transform="rotate(-4 130 90)"/>
+                <rect x="74" y="68" width="104" height="5" rx="2.5" fill="#9db4d8" opacity=".8" transform="rotate(-4 130 90)"/>
+                <rect x="74" y="80" width="92" height="5" rx="2.5" fill="#9db4d8" opacity=".55" transform="rotate(-4 130 90)"/>
+                <rect x="48" y="66" width="164" height="108" rx="12" fill="url(#mebody)" stroke="#7d9cc9" stroke-opacity=".5"/>
+                <path d="M52 76 L130 132 L208 76" fill="none" stroke="#0e1f4a" stroke-opacity=".55" stroke-width="2"/>
+                <path d="M52 172 L112 116 M208 172 L148 116" stroke="#0e1f4a" stroke-opacity=".45" stroke-width="2" fill="none"/>
+                <circle cx="130" cy="128" r="11" fill="url(#megold)" stroke="#fff3d9" stroke-opacity=".7"/>
+                <path d="M125 128l3.5 3.5L136 124" fill="none" stroke="#1e3a6e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+              <g class="me-plane">
+                <path d="M236 70 C250 40 276 40 296 28" stroke="#e9b85c" stroke-opacity=".6" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round" fill="none"/>
+                <path d="M300 22 L240 62 L262 70 L270 92 L282 76 L300 84 Z" fill="url(#megold)" stroke="#fff3d9" stroke-opacity=".6" stroke-linejoin="round"/>
+                <path d="M262 70 L300 22 L270 92 Z" fill="#c99a3f" opacity=".55"/>
+              </g>
+            </svg>
+          </div>
         </div>
 
         <!-- Right: message form. It opens the visitor's mail app (see js/contact-form.js) -->
-        <form id="contact-form" class="form-card" data-reveal>
+        <form id="contact-form" class="form-card" data-reveal data-scroll3d>
           <div class="form-row">
             <div class="field">
               <label for="f-name">Your name</label>
@@ -396,6 +427,8 @@
 <script src="js/reveal.js"></script>
 <script src="js/header.js"></script>
 <script src="js/interactions.js"></script>
+<script src="js/tilt.js"></script>
+<script src="js/scroll3d.js"></script>
 <script src="js/contact-form.js"></script>
 </body>
 </html>

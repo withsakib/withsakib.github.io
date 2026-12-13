@@ -347,3 +347,33 @@
     width: 100%;
   }
 }
+
+/* 3D envelope + paper plane illustration under the social pills */
+.mail-art {
+  margin-top: 2rem;
+  max-width: 21rem;
+}
+.mail-art svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.me-env {
+  animation: mail-float 6s ease-in-out infinite;
+  transform-origin: 130px 120px;
+}
+.me-plane {
+  animation: plane-float 5s ease-in-out infinite;
+  transform-origin: 270px 55px;
+}
+@keyframes mail-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(-1.2deg); }
+}
+@keyframes plane-float {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(6px, -10px) rotate(3deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .me-env, .me-plane { animation: none; }
+}

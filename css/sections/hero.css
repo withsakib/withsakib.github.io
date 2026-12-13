@@ -197,3 +197,37 @@
     min-height: 2.7em;
   }
 }
+
+/* Background-removed portrait: no frame box, the cutout stands on a soft
+   navy disc with a dashed ring, matching the site's navy + gold theme. */
+.hero-photo-cut::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  width: 88%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #2b4c8f 0%, var(--ink) 72%);
+  box-shadow: var(--shadow-lg);
+}
+.hero-photo-cut::after {
+  inset: auto;
+  left: 50%;
+  bottom: 1.5%;
+  width: 96%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border: 1.5px dashed var(--gold);
+  border-radius: 50%;
+  opacity: .65;
+}
+.hero-photo-cut img {
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 18px 24px rgba(14, 31, 74, .28));
+}
